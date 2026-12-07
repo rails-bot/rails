@@ -28,7 +28,7 @@ class BlankTest < ActiveSupport::TestCase
     Encoding.list.reject(&:dummy?).each do |encoding|
       assert_predicate " ".encode(encoding), :blank?
       assert_predicate " \t\n".encode(encoding), :blank?
-      assert_not_predicate "a".encode(encoding), :blank?
+      assert_false "a".encode(encoding).blank?
       assert_not_predicate " a".encode(encoding), :blank?
     end
   end
