@@ -46,6 +46,16 @@ class AttributeMethodsTest < ActiveRecord::TestCase
     ActiveRecord::Base.attribute_method_patterns = @old_matchers
   end
 
+  test "alias_attributes_mass_generated? returns a boolean" do
+    assert_false @target.alias_attributes_mass_generated?
+
+    @target.define_attribute_methods
+    assert_true @target.alias_attributes_mass_generated?
+
+    @target.undefine_attribute_methods
+    assert_false @target.alias_attributes_mass_generated?
+  end
+
   test "#id_value reader and writer are defined without alias resolution if id column exist" do
     new_topic_model = Class.new(ActiveRecord::Base) do
       self.table_name = "topics"

@@ -582,12 +582,12 @@ class PersistenceTest < ActiveRecord::TestCase
   def test_becomes_preserve_record_status
     company = Company.new(name: "37signals")
     client = company.becomes(Client)
-    assert_predicate client, :new_record?
+    assert_true client.new_record?
 
     company.save
     client = company.becomes(Client)
-    assert_predicate client, :persisted?
-    assert_predicate client, :previously_new_record?
+    assert_true client.persisted?
+    assert_true client.previously_new_record?
   end
 
   def test_becomes_preserve_mark_for_destruction
@@ -736,7 +736,7 @@ class PersistenceTest < ActiveRecord::TestCase
   def test_build
     topic = Topic.build(title: "New Topic")
     assert_equal "New Topic", topic.title
-    assert_not_predicate topic, :persisted?
+    assert_false topic.persisted?
   end
 
   def test_build_many
@@ -751,7 +751,7 @@ class PersistenceTest < ActiveRecord::TestCase
     end
     assert_equal("New Topic", topic.title)
     assert_equal("David", topic.author_name)
-    assert_not_predicate topic, :persisted?
+    assert_false topic.persisted?
   end
 
   def test_build_many_through_factory_with_block
@@ -819,8 +819,8 @@ class PersistenceTest < ActiveRecord::TestCase
     developer.destroy
     new_developer = developer.dup
     new_developer.save
-    assert_predicate new_developer, :persisted?
-    assert_not_predicate new_developer, :destroyed?
+    assert_true new_developer.persisted?
+    assert_false new_developer.destroyed?
   end
 
   def test_create_many
@@ -836,7 +836,7 @@ class PersistenceTest < ActiveRecord::TestCase
     )
     topic = topic.dup # reset @new_record
     assert_nothing_raised { topic.save }
-    assert_predicate topic, :persisted?
+    assert_true topic.persisted?
     assert_equal "Another New Topic", topic.reload.title
   end
 
@@ -884,7 +884,7 @@ class PersistenceTest < ActiveRecord::TestCase
     topic_reloaded = Topic.instantiate(topic.attributes.merge("does_not_exist" => "test"))
     topic_reloaded.title = "A New Topic"
     assert_nothing_raised { topic_reloaded.save }
-    assert_predicate topic_reloaded, :persisted?
+    assert_true topic_reloaded.persisted?
     assert_equal "A New Topic", topic_reloaded.reload.title
   end
 
@@ -1625,7 +1625,7 @@ class PersistenceTest < ActiveRecord::TestCase
     Topic.find(1).replies << should_be_destroyed_reply
 
     topic = Topic.destroy(1)
-    assert_predicate topic, :destroyed?
+    assert_true topic.destroyed?
 
     assert_raise(ActiveRecord::RecordNotFound) { Topic.find(1) }
     assert_raise(ActiveRecord::RecordNotFound) { Reply.find(should_be_destroyed_reply.id) }
@@ -1729,13 +1729,13 @@ class PersistenceTest < ActiveRecord::TestCase
   def test_find_via_reload
     post = Post.new
 
-    assert_predicate post, :new_record?
+    assert_true post.new_record?
 
     post.id = 1
     post.reload
 
     assert_equal "Welcome to the weblog", post.title
-    assert_not_predicate post, :new_record?
+    assert_false post.new_record?
   end
 
   def test_reload_via_querycache

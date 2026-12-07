@@ -195,7 +195,7 @@ module ActiveRecord
         @alias_attributes_mass_generated = true
       end
 
-      #: () -> bool?
+      #: () -> bool
       def alias_attributes_mass_generated? # :nodoc:
         @alias_attributes_mass_generated
       end
