@@ -175,13 +175,22 @@ module ActiveModel
 
     test "uninitialized attributes return false for key?" do
       attributes = attributes_with_uninitialized_key
-      assert attributes.key?("foo")
-      assert_not attributes.key?("bar")
+      assert_true attributes.key?("foo")
+      assert_false attributes.key?("bar")
+    end
+
+    test "builder context type_key_at? returns a boolean" do
+      type_table = AttributeSet::Builder::TypeTable.new(["foo", "bar"], { "foo" => Type::Integer.new })
+      context = AttributeSet::Builder::Context.new(["foo", "bar"], type_table, [nil, nil])
+
+      assert_true context.type_key_at?(0)
+      assert_false context.type_key_at?(1)
+      assert_false context.type_key_at?(2)
     end
 
     test "unknown attributes return false for key?" do
       attributes = attributes_with_uninitialized_key
-      assert_not attributes.key?("wibble")
+      assert_false attributes.key?("wibble")
     end
 
     test "fetch_value returns the value for the given initialized attribute" do
@@ -238,7 +247,7 @@ module ActiveModel
       builder = AttributeSet::Builder.new({ "foo" => Type::Integer.new }, AttributeSet.new(IndexedRow::Mutable[defaults]), ["foo"])
       attributes = builder.build_from_indexed_row(builder.row_from_hash({}))
 
-      assert attributes.key?("foo")
+      assert_true attributes.key?("foo")
       assert_equal ["foo"], attributes.keys
       assert_predicate attributes["foo"], :initialized?
     end
@@ -394,7 +403,7 @@ module ActiveModel
       assert_predicate read_only["foo"].value, :frozen?
       assert_equal({ "foo" => "bar", "baz" => 1 }, read_only.to_hash)
       assert_equal ["foo", "baz"], read_only.keys
-      assert_not read_only.key?("missing")
+      assert_false read_only.key?("missing")
     end
 
     test "read_only rejects uninitialized attributes" do

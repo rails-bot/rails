@@ -146,7 +146,7 @@ class EmptyMutableIndexedRowTest < ActiveModel::TestCase
     assert_true @row["missing"]
     assert_equal 3, @row.indexes["missing"]
     assert_not_same indexes, @row.indexes
-    assert_not indexes.key?("missing"), "shared indexes should not be modified"
+    assert_false indexes.key?("missing"), "shared indexes should not be modified"
   end
 
   test "#size" do
@@ -229,7 +229,7 @@ class EmptyMutableIndexedRowTest < ActiveModel::TestCase
 
     row["id"] = nil
     assert_nil row.fetch("id") { flunk "nil is a set value" }
-    assert row.key?("id")
+    assert_true row.key?("id")
     assert_equal 1, row.size
     assert_equal 1, row.length
     assert_equal ["id"], row.keys
@@ -304,7 +304,7 @@ class RemapperTest < ActiveModel::TestCase
     )
     remapped_row = remapper.build(row)
 
-    assert_not remapped_row.key?("age")
+    assert_false remapped_row.key?("age")
     assert_equal :missing, remapped_row.fetch("age") { :missing }
     assert_equal({ "id" => 1, "name" => "George" }, remapped_row.to_h)
   end

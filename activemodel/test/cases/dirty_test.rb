@@ -48,10 +48,10 @@ class DirtyTest < ActiveModel::TestCase
   end
 
   test "setting attribute will result in change" do
-    assert_not_predicate @model, :changed?
+    assert_false @model.changed?
     assert_not_predicate @model, :name_changed?
     @model.name = "Ringo"
-    assert_predicate @model, :changed?
+    assert_true @model.changed?
     assert_predicate @model, :name_changed?
   end
 
@@ -113,17 +113,17 @@ class DirtyTest < ActiveModel::TestCase
     assert_predicate @model, :color_changed?
     @model.save
     assert_not_predicate @model, :color_changed?
-    assert_not_predicate @model, :changed?
+    assert_false @model.changed?
     @model.color = "red"
     assert_not_predicate @model, :color_changed?
-    assert_not_predicate @model, :changed?
+    assert_false @model.changed?
   end
 
   test "saving should reset model's changed status" do
     @model.name = "Alf"
-    assert_predicate @model, :changed?
+    assert_true @model.changed?
     @model.save
-    assert_not_predicate @model, :changed?
+    assert_false @model.changed?
     assert_not_predicate @model, :name_changed?
   end
 
@@ -217,7 +217,7 @@ class DirtyTest < ActiveModel::TestCase
 
     @model.restore_attributes
 
-    assert_not_predicate @model, :changed?
+    assert_false @model.changed?
     assert_equal "Dmitry", @model.name
     assert_equal "Red", @model.color
   end
@@ -231,7 +231,7 @@ class DirtyTest < ActiveModel::TestCase
 
     @model.restore_attributes(["name"])
 
-    assert_predicate @model, :changed?
+    assert_true @model.changed?
     assert_equal "Dmitry", @model.name
     assert_equal "White", @model.color
   end
