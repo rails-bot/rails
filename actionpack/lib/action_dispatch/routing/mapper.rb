@@ -1792,9 +1792,9 @@ module ActionDispatch
           @scope = @scope.parent
         end
 
-        #: () -> bool?
+        #: () -> bool
         def shallow?
-          !parent_resource.singleton? && @scope[:shallow]
+          !parent_resource.singleton? && @scope[:shallow] == true
         end
 
         # Loads another routes file with the given `name` located inside the
