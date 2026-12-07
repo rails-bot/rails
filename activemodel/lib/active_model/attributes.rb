@@ -180,8 +180,9 @@ module ActiveModel
         @attributes.fetch_value(attr_name)
       end
 
+      #: (String) -> bool
       def attribute_method?(attr_name)
-        @attributes&.key?(attr_name)
+        !@attributes.nil? && @attributes.key?(attr_name)
       end
   end
 end

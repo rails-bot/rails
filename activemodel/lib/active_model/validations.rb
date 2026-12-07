@@ -406,6 +406,7 @@ module ActiveModel
     # person.valid?       # => true
     # person.valid?(:new) # => false
     # ```
+    #: (?untyped) -> bool
     def valid?(context = nil)
       current_context = validation_context
       context_for_validation.context = context
@@ -457,6 +458,7 @@ module ActiveModel
     # person.invalid?       # => false
     # person.invalid?(:new) # => true
     # ```
+    #: (?untyped) -> bool
     def invalid?(context = nil)
       !valid?(context)
     end

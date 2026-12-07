@@ -41,6 +41,14 @@ module ActiveModel
         assert_not_same s, type.deserialize(s)
         assert_equal s, type.deserialize(s)
       end
+
+      test "changed_in_place? returns a boolean" do
+        type = Type::String.new
+
+        assert_true type.changed_in_place?("foo", +"bar")
+        assert_false type.changed_in_place?("foo", +"foo")
+        assert_false type.changed_in_place?("foo", nil)
+      end
     end
   end
 end
