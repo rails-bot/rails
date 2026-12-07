@@ -237,12 +237,13 @@ module ActiveRecord
         _create_record(attributes, true, &block)
       end
 
+      #: () -> bool
       def violates_strict_loading?
-        return unless find_target?
+        return false unless find_target?
 
-        return if @skip_strict_loading
+        return false if @skip_strict_loading
 
-        return unless owner.validation_context.nil?
+        return false unless owner.validation_context.nil?
 
         return reflection.strict_loading? if reflection.options.key?(:strict_loading)
 
@@ -324,8 +325,9 @@ module ActiveRecord
           scope.scope_for_create
         end
 
+        #: () -> bool
         def find_target?
-          !loaded? && (!owner.new_record? || foreign_key_present?) && klass
+          !loaded? && (!owner.new_record? || foreign_key_present?) && !klass.nil?
         end
 
         # Returns true if there is a foreign key present on the owner which
@@ -369,8 +371,9 @@ module ActiveRecord
 
         # Returns true if inverse association on the given record needs to be set.
         # This method is redefined by subclasses.
+        #: (untyped) -> bool
         def invertible_for?(record)
-          foreign_key_for?(record) && inverse_reflection_for(record)
+          foreign_key_for?(record) && !inverse_reflection_for(record).nil?
         end
 
         # Returns true if record contains the foreign_key
@@ -400,6 +403,7 @@ module ActiveRecord
         end
 
         # Returns true if statement cache should be skipped on the association reader.
+        #: (ActiveRecord::Relation) -> bool
         def skip_statement_cache?(scope)
           reflection.has_scope? ||
             scope.eager_loading? ||

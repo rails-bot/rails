@@ -924,9 +924,10 @@ module ActiveRecord
         end
       end
 
+      #: (Hash[Symbol, untyped]?) -> bool
       def apply_scoping?(options)
         !(options && options[:unscoped]) &&
-          (self.class.default_scopes?(all_queries: true) || self.class.global_current_scope)
+          (self.class.default_scopes?(all_queries: true) || !self.class.global_current_scope.nil?)
       end
 
       def _query_constraints_hash

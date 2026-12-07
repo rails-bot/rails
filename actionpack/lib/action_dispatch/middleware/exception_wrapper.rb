@@ -72,8 +72,9 @@ module ActionDispatch
       @exception.sub_template_message
     end
 
+    #: () -> bool
     def has_cause?
-      @exception.cause
+      !@exception.cause.nil?
     end
 
     def failures

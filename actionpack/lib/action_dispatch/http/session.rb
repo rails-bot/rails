@@ -226,10 +226,11 @@ module ActionDispatch
         end
       end
 
+      #: () -> bool
       def exists?
         return false unless enabled?
-        return @exists unless @exists.nil?
-        @exists = @by.send(:session_exists?, @req)
+        @exists = @by.send(:session_exists?, @req) if @exists.nil?
+        !!@exists
       end
 
       def loaded?

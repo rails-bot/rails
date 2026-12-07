@@ -321,8 +321,9 @@ module ActionController
     end
 
     # Tests if render or redirect has already happened.
+    #: () -> bool
     def performed?
-      response_body || response.committed?
+      !!response_body || response.committed?
     end
 
     def dispatch(name, request, response) # :nodoc:

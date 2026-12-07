@@ -1,3 +1,14 @@
+*   Make Active Support predicates return `true` or `false`.
+
+    These predicates returned the value they tested, or `nil`, and now
+    return a boolean. Truthiness is unchanged:
+
+    * `ActiveSupport::EncryptedFile#key?` and `ActiveSupport::EncryptedConfiguration#key?`
+    * `ActiveSupport::EventReporter#debug_mode?`
+    * `ActiveSupport::LogSubscriber#silenced?`
+
+    *Rafael Mendonça França*
+
 *   Add `assert_true` and `assert_false` to `ActiveSupport::Testing::Assertions`.
 
     These assertions require the exact boolean values `true` and `false`,

@@ -58,6 +58,7 @@ module AbstractController
         @actions = Array(actions).map(&:to_s).to_set
       end
 
+      #: (AbstractController::Base) -> bool
       def match?(controller)
         if controller.raise_on_missing_callback_actions
           missing_action = @actions.find { |action| !controller.available_action?(action) }

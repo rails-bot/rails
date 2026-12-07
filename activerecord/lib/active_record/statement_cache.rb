@@ -186,9 +186,11 @@ module ActiveRecord
       async ? Promise::Complete.new([]) : []
     end
 
+    #: (untyped) -> bool
     def self.unsupported_value?(value)
       case value
       when NilClass, Array, Range, Hash, Relation, Base then true
+      else false
       end
     end
   end

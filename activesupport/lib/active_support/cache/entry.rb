@@ -34,14 +34,17 @@ module ActiveSupport
         compressed? ? uncompress(@value) : @value
       end
 
+      #: (String?) -> bool
       def mismatched?(version)
-        @version && version && @version != version
+        !!(@version && version) && @version != version
       end
 
       # Checks if the entry is expired. The `expires_in` parameter can override
       # the value set when the entry was created.
+      #
+      #: () -> bool
       def expired?
-        @expires_in && @created_at + @expires_in <= Time.now.to_f
+        !!@expires_in && @created_at + @expires_in <= Time.now.to_f
       end
 
       def expires_at
@@ -69,8 +72,9 @@ module ActiveSupport
         end
       end
 
+      #: () -> bool
       def compressed? # :nodoc:
-        defined?(@compressed)
+        !!defined?(@compressed)
       end
 
       def compressed(compress_threshold)

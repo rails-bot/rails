@@ -60,9 +60,10 @@ module ActiveRecord
         pool_spec && ProxyConnectionPool.for_spec(pool_spec)
       end
 
+      #: (untyped, ?role: untyped, ?shard: untyped) -> bool
       def connected?(connection_name, role: ActiveRecord::Base.current_role, shard: ActiveRecord::Base.current_shard)
         pool = retrieve_connection_pool(connection_name, role: role, shard: shard)
-        pool && pool.connected?
+        !pool.nil? && pool.connected?
       end
 
       def active_connections?(role = nil)

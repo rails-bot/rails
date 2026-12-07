@@ -425,6 +425,7 @@ module ActiveModel
       mutations_before_last_save.changes
     end
 
+    #: (String | Symbol) -> bool
     def attribute_changed_in_place?(attr_name) # :nodoc:
       attr_name = attr_name.name if attr_name.is_a?(Symbol)
       mutations_from_database.changed_in_place?(attr_name.to_s)

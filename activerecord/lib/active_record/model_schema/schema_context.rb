@@ -90,8 +90,9 @@ module ActiveRecord
         model_class.schema_cache
       end
 
+      #: () -> bool
       def table_exists?
-        table_name && schema_cache.data_source_exists?(table_name)
+        !table_name.nil? && schema_cache.data_source_exists?(table_name)
       end
 
       def inferred_primary_key

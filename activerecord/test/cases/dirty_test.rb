@@ -328,7 +328,7 @@ class DirtyTest < ActiveRecord::TestCase
   def test_virtual_attribute_will_change
     parrot = Parrot.create!(name: "Ruby")
     parrot.send(:attribute_will_change!, :cancel_save_from_callback)
-    assert_predicate parrot, :has_changes_to_save?
+    assert_true parrot.has_changes_to_save?
   end
 
   def test_association_assignment_changes_foreign_key
@@ -882,11 +882,11 @@ class DirtyTest < ActiveRecord::TestCase
   test "saved_changes? returns whether the last call to save changed anything" do
     person = Person.create!(first_name: "Sean")
 
-    assert_predicate person, :saved_changes?
+    assert_true person.saved_changes?
 
     person.save
 
-    assert_not_predicate person, :saved_changes?
+    assert_false person.saved_changes?
   end
 
   test "saved_changes returns a hash of all the changes that occurred" do

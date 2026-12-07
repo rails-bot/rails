@@ -161,8 +161,9 @@ module ActionDispatch
         hosts
       end
 
+      #: (ActionDispatch::Request) -> bool
       def excluded?(request)
-        @exclude && @exclude.call(request)
+        !!(@exclude && @exclude.call(request))
       end
 
       def mark_as_authorized(request)

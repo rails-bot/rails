@@ -34,6 +34,7 @@ module ActiveRecord
         cache(pool).primary_keys(pool, table_name)
       end
 
+      #: (untyped, untyped) -> bool
       def data_source_exists?(pool, name)
         cache(pool).data_source_exists?(pool, name)
       end
@@ -76,12 +77,13 @@ module ActiveRecord
         cache(pool).clear_data_source_cache!(pool, name)
       end
 
+      #: (String) -> bool
       def cached?(table_name)
         # If `check_schema_cache_dump_version` is enabled we can't load
         # the schema cache dump without connecting to the database.
         cache(nil) unless self.class.check_schema_cache_dump_version
 
-        @cache&.cached?(table_name)
+        !@cache.nil? && @cache.cached?(table_name)
       end
 
       def dump_to(pool, filename)
@@ -103,9 +105,10 @@ module ActiveRecord
           @cache ||= load_cache(pool) || empty_cache
         end
 
+        #: () -> bool
         def possible_cache_available?
-          self.class.use_schema_cache_dump &&
-            @cache_path &&
+          !!self.class.use_schema_cache_dump &&
+            !@cache_path.nil? &&
             File.file?(@cache_path)
         end
 
@@ -173,6 +176,7 @@ module ActiveRecord
         @schema_reflection.load!(@pool)
       end
 
+      #: (String) -> bool
       def cached?(table_name)
         @schema_reflection.cached?(table_name)
       end
@@ -181,6 +185,7 @@ module ActiveRecord
         @schema_reflection.primary_keys(@pool, table_name)
       end
 
+      #: (untyped) -> bool
       def data_source_exists?(name)
         @schema_reflection.data_source_exists?(@pool, name)
       end
@@ -324,8 +329,9 @@ module ActiveRecord
       end
 
       # A cached lookup for table existence.
+      #: (untyped, untyped) -> bool
       def data_source_exists?(pool, name)
-        return if ignored_table?(name)
+        return false if ignored_table?(name)
 
         if @data_sources.empty?
           tables_to_cache(pool).each do |source|

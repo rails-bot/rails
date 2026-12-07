@@ -45,8 +45,9 @@ module ActiveRecord
         @ignore_case
       end
 
+      #: () -> bool
       def downcase?
-        @downcase
+        !!@downcase
       end
 
       def deterministic?
@@ -57,11 +58,12 @@ module ActiveRecord
         @support_unencrypted_data.nil? ? ActiveRecord::Encryption.config.support_unencrypted_data : @support_unencrypted_data
       end
 
+      #: () -> bool
       def fixed?
         return @fixed if defined?(@fixed)
 
         # by default deterministic encryption is fixed
-        @fixed = @deterministic && (!@deterministic.is_a?(Hash) || @deterministic[:fixed])
+        @fixed = !!@deterministic && (!@deterministic.is_a?(Hash) || !!@deterministic[:fixed])
       end
 
       def key_provider

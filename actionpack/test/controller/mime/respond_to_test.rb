@@ -929,3 +929,25 @@ class RespondToControllerTest < ActionController::TestCase
     assert_equal "phone", @response.body
   end
 end
+
+class RespondToCollectorTest < ActiveSupport::TestCase
+  test "any_response? returns true only when falling back to an any block" do
+    collector = ActionController::MimeResponds::Collector.new([])
+    collector.html { }
+    collector.any { }
+
+    collector.format = Mime[:html]
+    assert_false collector.any_response?
+
+    collector.format = Mime[:json]
+    assert_true collector.any_response?
+  end
+
+  test "any_response? returns false without an any block" do
+    collector = ActionController::MimeResponds::Collector.new([])
+    collector.html { }
+    collector.format = Mime[:json]
+
+    assert_false collector.any_response?
+  end
+end

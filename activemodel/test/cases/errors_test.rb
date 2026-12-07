@@ -309,16 +309,16 @@ class ErrorsTest < ActiveModel::TestCase
   test "added? when attribute was added through a collection" do
     person = Person.new
     person.errors.add(:"family_members.name", :too_long, count: 25)
-    assert person.errors.added?(:"family_members.name", :too_long, count: 25)
-    assert_not person.errors.added?(:"family_members.name", :too_long)
-    assert_not person.errors.added?(:"family_members.name", :too_long, name: "hello")
+    assert_true person.errors.added?(:"family_members.name", :too_long, count: 25)
+    assert_false person.errors.added?(:"family_members.name", :too_long)
+    assert_false person.errors.added?(:"family_members.name", :too_long, name: "hello")
   end
 
   test "added? ignores callback option" do
     person = Person.new
 
     person.errors.add(:name, :too_long, if: -> { true })
-    assert person.errors.added?(:name, :too_long)
+    assert_true person.errors.added?(:name, :too_long)
   end
 
   test "added? ignores callback option when provided in check" do
@@ -332,80 +332,80 @@ class ErrorsTest < ActiveModel::TestCase
     person = Person.new
 
     person.errors.add(:name, :too_long, message: proc { "foo" })
-    assert person.errors.added?(:name, :too_long)
+    assert_true person.errors.added?(:name, :too_long)
   end
 
   test "added? ignores message option when provided in check" do
     person = Person.new
 
     person.errors.add(:name, :too_long, message: proc { "foo" })
-    assert person.errors.added?(:name, :too_long, message: proc { "foo" })
+    assert_true person.errors.added?(:name, :too_long, message: proc { "foo" })
   end
 
   test "added? ignores callback options with other options" do
     person = Person.new
 
     person.errors.add(:name, :too_long, count: 25, allow_nil: true)
-    assert person.errors.added?(:name, :too_long, count: 25, allow_nil: true)
-    assert person.errors.added?(:name, :too_long, count: 25)
+    assert_true person.errors.added?(:name, :too_long, count: 25, allow_nil: true)
+    assert_true person.errors.added?(:name, :too_long, count: 25)
   end
 
   test "added? detects indifferent if a specific error was added to the object" do
     person = Person.new
     person.errors.add(:name, "cannot be blank")
-    assert person.errors.added?(:name, "cannot be blank")
-    assert person.errors.added?("name", "cannot be blank")
+    assert_true person.errors.added?(:name, "cannot be blank")
+    assert_true person.errors.added?("name", "cannot be blank")
   end
 
   test "added? handles symbol message" do
     person = Person.new
     person.errors.add(:name, :blank)
-    assert person.errors.added?(:name, :blank)
+    assert_true person.errors.added?(:name, :blank)
   end
 
   test "added? returns true when string attribute is used with a symbol message" do
     person = Person.new
     person.errors.add(:name, :blank)
-    assert person.errors.added?("name", :blank)
+    assert_true person.errors.added?("name", :blank)
   end
 
   test "added? handles proc messages" do
     person = Person.new
     message = Proc.new { "cannot be blank" }
     person.errors.add(:name, message)
-    assert person.errors.added?(:name, message)
+    assert_true person.errors.added?(:name, message)
   end
 
   test "added? defaults message to :invalid" do
     person = Person.new
     person.errors.add(:name)
-    assert person.errors.added?(:name)
+    assert_true person.errors.added?(:name)
   end
 
   test "added? matches the given message when several errors are present for the same attribute" do
     person = Person.new
     person.errors.add(:name, "cannot be blank")
     person.errors.add(:name, "is invalid")
-    assert person.errors.added?(:name, "cannot be blank")
-    assert person.errors.added?(:name, "is invalid")
-    assert_not person.errors.added?(:name, "incorrect")
+    assert_true person.errors.added?(:name, "cannot be blank")
+    assert_true person.errors.added?(:name, "is invalid")
+    assert_false person.errors.added?(:name, "incorrect")
   end
 
   test "added? returns false when no errors are present" do
     person = Person.new
-    assert_not person.errors.added?(:name)
+    assert_false person.errors.added?(:name)
   end
 
   test "added? returns false when checking a nonexisting error and other errors are present for the given attribute" do
     person = Person.new
     person.errors.add(:name, "is invalid")
-    assert_not person.errors.added?(:name, "cannot be blank")
+    assert_false person.errors.added?(:name, "cannot be blank")
   end
 
   test "added? returns false when checking for an error, but not providing message argument" do
     person = Person.new
     person.errors.add(:name, "cannot be blank")
-    assert_not person.errors.added?(:name)
+    assert_false person.errors.added?(:name)
   end
 
   test "added? returns false when checking for an error with an incorrect or missing option" do
@@ -423,66 +423,66 @@ class ErrorsTest < ActiveModel::TestCase
     I18n.backend.store_translations("en", errors: { attributes: { name: { wrong: "is wrong", used: "is wrong" } } })
     person = Person.new
     person.errors.add(:name, :wrong)
-    assert_not person.errors.added?(:name, :used)
-    assert person.errors.added?(:name, :wrong)
+    assert_false person.errors.added?(:name, :used)
+    assert_true person.errors.added?(:name, :wrong)
   end
 
   test "of_kind? returns false when checking for an error, but not providing message argument" do
     person = Person.new
     person.errors.add(:name, "cannot be blank")
-    assert_not person.errors.of_kind?(:name)
+    assert_false person.errors.of_kind?(:name)
   end
 
   test "of_kind? returns false when checking a nonexisting error and other errors are present for the given attribute" do
     person = Person.new
     person.errors.add(:name, "is invalid")
-    assert_not person.errors.of_kind?(:name, "cannot be blank")
+    assert_false person.errors.of_kind?(:name, "cannot be blank")
   end
 
   test "of_kind? returns false when no errors are present" do
     person = Person.new
-    assert_not person.errors.of_kind?(:name)
+    assert_false person.errors.of_kind?(:name)
   end
 
   test "of_kind? matches the given message when several errors are present for the same attribute" do
     person = Person.new
     person.errors.add(:name, "cannot be blank")
     person.errors.add(:name, "is invalid")
-    assert person.errors.of_kind?(:name, "cannot be blank")
-    assert person.errors.of_kind?(:name, "is invalid")
-    assert_not person.errors.of_kind?(:name, "incorrect")
+    assert_true person.errors.of_kind?(:name, "cannot be blank")
+    assert_true person.errors.of_kind?(:name, "is invalid")
+    assert_false person.errors.of_kind?(:name, "incorrect")
   end
 
   test "of_kind? defaults message to :invalid" do
     person = Person.new
     person.errors.add(:name)
-    assert person.errors.of_kind?(:name)
+    assert_true person.errors.of_kind?(:name)
   end
 
   test "of_kind? handles proc messages" do
     person = Person.new
     message = Proc.new { "cannot be blank" }
     person.errors.add(:name, message)
-    assert person.errors.of_kind?(:name, message)
+    assert_true person.errors.of_kind?(:name, message)
   end
 
   test "of_kind? returns true when string attribute is used with a symbol message" do
     person = Person.new
     person.errors.add(:name, :blank)
-    assert person.errors.of_kind?("name", :blank)
+    assert_true person.errors.of_kind?("name", :blank)
   end
 
   test "of_kind? handles symbol message" do
     person = Person.new
     person.errors.add(:name, :blank)
-    assert person.errors.of_kind?(:name, :blank)
+    assert_true person.errors.of_kind?(:name, :blank)
   end
 
   test "of_kind? detects indifferent if a specific error was added to the object" do
     person = Person.new
     person.errors.add(:name, "cannot be blank")
-    assert person.errors.of_kind?(:name, "cannot be blank")
-    assert person.errors.of_kind?("name", "cannot be blank")
+    assert_true person.errors.of_kind?(:name, "cannot be blank")
+    assert_true person.errors.of_kind?("name", "cannot be blank")
   end
 
   test "of_kind? ignores options" do
@@ -497,8 +497,8 @@ class ErrorsTest < ActiveModel::TestCase
     I18n.backend.store_translations("en", errors: { attributes: { name: { wrong: "is wrong", used: "is wrong" } } })
     person = Person.new
     person.errors.add(:name, :wrong)
-    assert_not person.errors.of_kind?(:name, :used)
-    assert person.errors.of_kind?(:name, :wrong)
+    assert_false person.errors.of_kind?(:name, :used)
+    assert_true person.errors.of_kind?(:name, :wrong)
   end
 
   test "size calculates the number of error messages" do
@@ -708,7 +708,7 @@ class ErrorsTest < ActiveModel::TestCase
     errors = ActiveModel::Errors.new(Person.new)
     errors.add(:name, :invalid)
     errors.delete(:name)
-    assert_not errors.added?(:name)
+    assert_false errors.added?(:name)
   end
 
   test "delete returns the deleted messages" do
@@ -724,8 +724,8 @@ class ErrorsTest < ActiveModel::TestCase
 
     errors.delete(:name, :blank)
 
-    assert_not errors.added?(:name, :blank)
-    assert errors.added?(:name, :invalid)
+    assert_false errors.added?(:name, :blank)
+    assert_true errors.added?(:name, :invalid)
   end
 
   test "delete with type and options removes only exact matches" do
@@ -736,7 +736,7 @@ class ErrorsTest < ActiveModel::TestCase
     errors.delete(:name, :too_short, count: 5)
 
     assert_equal 1, errors.where(:name, :too_short).size
-    assert errors.added?(:name, :too_short, count: 10)
+    assert_true errors.added?(:name, :too_short, count: 10)
   end
 
   test "delete with type returns deleted messages" do
@@ -770,7 +770,7 @@ class ErrorsTest < ActiveModel::TestCase
     person = Person.new
     person.errors.copy!(errors)
 
-    assert person.errors.added?(:name, :invalid)
+    assert_true person.errors.added?(:name, :invalid)
     person.errors.each do |error|
       assert_same person, error.base
     end

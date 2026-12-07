@@ -31,9 +31,9 @@ module ActiveModel
           freeze
         end
 
-        #: (Integer) -> bool?
+        #: (Integer) -> bool
         def type_key_at?(index)
-          @type_keys_lut[index]
+          @type_keys_lut.fetch(index, false)
         end
 
         # The type of the attribute at +index+ in a row laid out with

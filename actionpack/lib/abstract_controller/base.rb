@@ -174,14 +174,16 @@ module AbstractController
     # #### Parameters
     # *   `action_name` - The name of an action to be tested
     #
+    #: (String | Symbol) -> bool
     def available_action?(action_name)
-      _find_action_name(action_name)
+      !!_find_action_name(action_name)
     end
 
     # Tests if a response body is set. Used to determine if the `process_action`
     # callback needs to be terminated in AbstractController::Callbacks.
+    #: () -> bool
     def performed?
-      response_body
+      !!response_body
     end
 
     # Returns true if the given controller is capable of rendering a path. A

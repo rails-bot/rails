@@ -1368,10 +1368,9 @@ module ActionController
         end
       end
 
+      #: (untyped) -> bool
       def specify_numeric_keys?(filter)
-        if filter.respond_to?(:keys)
-          filter.keys.any? { |key| /\A-?\d+\z/.match?(key) }
-        end
+        filter.respond_to?(:keys) && filter.keys.any? { |key| /\A-?\d+\z/.match?(key) }
       end
 
       # When an array is expected, you must specify an array explicitly

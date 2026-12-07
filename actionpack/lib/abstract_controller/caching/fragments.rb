@@ -102,8 +102,9 @@ module AbstractController
 
       # Check if a cached fragment from the location signified by `key` exists (see
       # `expire_fragment` for acceptable formats).
+      #: (untyped, ?untyped) -> bool
       def fragment_exist?(key, options = nil)
-        return unless cache_configured?
+        return false unless cache_configured?
         key = combined_fragment_cache_key(key)
 
         instrument_fragment_cache :exist_fragment?, key do

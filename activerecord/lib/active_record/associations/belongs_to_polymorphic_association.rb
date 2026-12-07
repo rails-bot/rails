@@ -10,6 +10,7 @@ module ActiveRecord
         type.presence && owner.class.polymorphic_class_for(type)
       end
 
+      #: () -> bool
       def target_changed?
         super || owner.attribute_changed?(foreign_type)
       end

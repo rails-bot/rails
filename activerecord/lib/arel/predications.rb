@@ -259,8 +259,9 @@ module Arel # :nodoc: all
         value.respond_to?(:unboundable?) && value.unboundable?
       end
 
+      #: (untyped) -> bool
       def open_ended?(value)
-        value.nil? || infinity?(value) || unboundable?(value)
+        value.nil? || !!(infinity?(value) || unboundable?(value))
       end
   end
 end

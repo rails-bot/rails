@@ -633,15 +633,17 @@ module ActiveRecord
       end
 
       # Determines if a hash contains a truthy \_destroy key.
+      #: (untyped) -> bool
       def has_destroy_flag?(hash)
-        Type::Boolean.new.cast(hash["_destroy"])
+        Type::Boolean.new.cast(hash["_destroy"]) == true
       end
 
       # Determines if a new record should be rejected by checking
       # has_destroy_flag? or if a `:reject_if` proc exists for this
       # association and evaluates to `true`.
+      #: (untyped, untyped) -> bool
       def reject_new_record?(association_name, attributes)
-        will_be_destroyed?(association_name, attributes) || call_reject_if(association_name, attributes)
+        will_be_destroyed?(association_name, attributes) || !!call_reject_if(association_name, attributes)
       end
 
       # Determines if a record with the particular `attributes` should be
@@ -661,8 +663,9 @@ module ActiveRecord
       end
 
       # Only take into account the destroy flag if `:allow_destroy` is true
+      #: (untyped, untyped) -> bool
       def will_be_destroyed?(association_name, attributes)
-        allow_destroy?(association_name) && has_destroy_flag?(attributes)
+        !!allow_destroy?(association_name) && has_destroy_flag?(attributes)
       end
 
       def allow_destroy?(association_name)

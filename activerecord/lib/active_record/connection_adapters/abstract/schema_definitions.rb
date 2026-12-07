@@ -246,8 +246,9 @@ module ActiveRecord
         options.fetch(:enforced, true)
       end
 
+      #: () -> bool
       def export_name_on_schema_dump?
-        !ActiveRecord::SchemaDumper.fk_ignore_pattern.match?(name) if name
+        !name.nil? && !ActiveRecord::SchemaDumper.fk_ignore_pattern.match?(name)
       end
 
       def defined_for?(to_table: nil, validate: nil, **options)
@@ -714,8 +715,9 @@ module ActiveRecord
           "timestamp" == name ? :datetime : fallback
         end
 
+        #: (untyped, Hash[Symbol, untyped]) -> bool
         def integer_like_primary_key?(type, options)
-          options[:primary_key] && [:integer, :bigint].include?(type) && !options.key?(:default)
+          !!options[:primary_key] && [:integer, :bigint].include?(type) && !options.key?(:default)
         end
 
         def integer_like_primary_key_type(type, options)
@@ -952,6 +954,7 @@ module ActiveRecord
       # ```
       #
       # See [connection.index_exists?](rdoc-ref:SchemaStatements#index_exists?)
+      #: (?untyped, **untyped) -> bool
       def index_exists?(column_name = nil, **options)
         @base.index_exists?(name, column_name, **options)
       end
@@ -1170,6 +1173,7 @@ module ActiveRecord
       # ```
       #
       # See [connection.check_constraint_exists?](rdoc-ref:SchemaStatements#check_constraint_exists?)
+      #: (*untyped, **untyped) -> bool
       def check_constraint_exists?(*args, **options)
         @base.check_constraint_exists?(name, *args, **options)
       end

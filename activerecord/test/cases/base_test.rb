@@ -346,7 +346,7 @@ class BasicsTest < ActiveRecord::TestCase
     with_env_tz eastern_time_zone do
       with_timezone_config aware_attributes: true, default: :utc, zone: "UTC" do
         pet = Pet.create(name: "Bidu")
-        assert_predicate pet, :persisted?
+        assert_true pet.persisted?
         saved_pet = Pet.find(pet.id)
         assert_not_nil saved_pet.created_at
         assert_not_nil saved_pet.updated_at
@@ -1013,10 +1013,10 @@ class BasicsTest < ActiveRecord::TestCase
 
   def test_previously_new_record_on_destroyed_record
     topic = Topic.create
-    assert_predicate topic, :previously_new_record?
+    assert_true topic.previously_new_record?
 
     topic.destroy
-    assert_not_predicate topic, :previously_new_record?
+    assert_false topic.previously_new_record?
   end
 
   def test_previously_persisted_returns_boolean
@@ -1032,7 +1032,7 @@ class BasicsTest < ActiveRecord::TestCase
     duped_topic = nil
     assert_nothing_raised { duped_topic = topic.dup }
     assert_equal topic.title, duped_topic.title
-    assert_not_predicate duped_topic, :persisted?
+    assert_false duped_topic.persisted?
 
     # test if the attributes have been duped
     topic.title = "a"
@@ -1050,7 +1050,7 @@ class BasicsTest < ActiveRecord::TestCase
 
     # test if saved clone object differs from original
     duped_topic.save
-    assert_predicate duped_topic, :persisted?
+    assert_true duped_topic.persisted?
     assert_not_equal duped_topic.id, topic.id
 
     duped_topic.reload
@@ -1079,7 +1079,7 @@ class BasicsTest < ActiveRecord::TestCase
     assert_nothing_raised { dup = dev.dup }
     assert_kind_of DeveloperSalary, dup.salary
     assert_equal dev.salary.amount, dup.salary.amount
-    assert_not_predicate dup, :persisted?
+    assert_false dup.persisted?
 
     # test if the attributes have been duped
     salary = DeveloperSalary.new(42)
@@ -1088,7 +1088,7 @@ class BasicsTest < ActiveRecord::TestCase
     assert_equal 42, dup.salary.amount
 
     assert dup.save
-    assert_predicate dup, :persisted?
+    assert_true dup.persisted?
     assert_not_equal dup.id, dev.id
   end
 
@@ -1601,7 +1601,7 @@ class BasicsTest < ActiveRecord::TestCase
     marshalled = Marshal.dump(Post.new)
     post       = Marshal.load(marshalled)
 
-    assert_predicate post, :new_record?, "should be a new record"
+    assert_true post.new_record?, "should be a new record"
   end
 
   def test_marshalling_with_associations
@@ -1654,7 +1654,7 @@ class BasicsTest < ActiveRecord::TestCase
 
     post = Marshal.load(Marshal.dump(post))
 
-    assert_predicate post, :new_record?, "should be a new record"
+    assert_true post.new_record?, "should be a new record"
   end
 
   def test_attribute_names

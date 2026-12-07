@@ -92,21 +92,21 @@ class EncryptedFileTest < ActiveSupport::TestCase
   end
 
   test "key? is true when key file exists" do
-    assert_predicate @encrypted_file, :key?
+    assert_true @encrypted_file.key?
   end
 
   test "key? is true when env key is present" do
     FileUtils.rm_rf @key_path
     ENV["CONTENT_KEY"] = @key
 
-    assert_predicate @encrypted_file, :key?
+    assert_true @encrypted_file.key?
   end
 
   test "key? is false and does not raise when the key is missing" do
     FileUtils.rm_rf @key_path
 
     assert_nothing_raised do
-      assert_not @encrypted_file.key?
+      assert_false @encrypted_file.key?
     end
   end
 

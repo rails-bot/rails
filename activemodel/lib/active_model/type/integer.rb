@@ -114,12 +114,13 @@ module ActiveModel
       end
 
       private
+        #: (untyped) -> bool
         def out_of_range?(value)
           if @max.nil?
             @max = max_value
             @min = min_value
           end
-          value && (@max <= value || @min > value)
+          !value.nil? && (@max <= value || @min > value)
         end
 
         def cast_value(value)

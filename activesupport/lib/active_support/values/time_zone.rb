@@ -351,6 +351,7 @@ module ActiveSupport
       @utc_offset || tzinfo&.current_period&.base_utc_offset
     end
 
+    #: () -> bool
     def utc? # :nodoc:
       @utc
     end
@@ -689,10 +690,10 @@ module ActiveSupport
         period if period.start_transition.nil? && period.end_transition.nil?
       end
 
+      #: (TZInfo::TimezonePeriod?) -> bool
       def constant_utc_zone?(period)
-        if period && period.observed_utc_offset == 0
-          period.abbreviation == "UTC" || period.abbreviation == "UCT"
-        end
+        !period.nil? && period.observed_utc_offset == 0 &&
+          (period.abbreviation == "UTC" || period.abbreviation == "UCT")
       end
 
       def parts_to_time(parts, now)

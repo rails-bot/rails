@@ -107,6 +107,16 @@ class OptimisticLockingTest < ActiveRecord::TestCase
     assert_raises(ActiveRecord::RecordNotFound) { StringKeyObject.find("record1") }
   end
 
+  def test_locking_enabled_returns_a_boolean
+    assert_true Person.locking_enabled?
+    assert_true Person.new.locking_enabled?
+    assert_false Reader.locking_enabled?
+
+    Person.with(lock_optimistically: false) do
+      assert_false Person.locking_enabled?
+    end
+  end
+
   def test_lock_existing
     p1 = Person.find(1)
     p2 = Person.find(1)

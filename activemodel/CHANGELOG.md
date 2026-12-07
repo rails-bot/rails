@@ -1,3 +1,8 @@
+*   Make `ActiveModel::Type::String#changed_in_place?` return `false` instead
+    of `nil` when the new value is not a string.
+
+    *Rafael Mendonça França*
+
 *   Combine `except_on` given at both the `validates` level and inside a specific
     validator, like `on` already does.
 

@@ -208,8 +208,9 @@ module ActionDispatch
         @response_format == :api && !content_type.html?
       end
 
+      #: (ActionDispatch::Request) -> bool
       def log_rescued_responses?(request)
-        request.get_header("action_dispatch.log_rescued_responses")
+        !!request.get_header("action_dispatch.log_rescued_responses")
       end
   end
 end

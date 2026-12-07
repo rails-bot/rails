@@ -844,10 +844,10 @@ class CoreExtStringMultibyteTest < ActiveSupport::TestCase
   INVALID_UTF8_STRING = "\270\236\010\210\245"
 
   def test_string_should_recognize_utf8_strings
-    assert_predicate UTF8_STRING, :is_utf8?
-    assert_predicate ASCII_STRING, :is_utf8?
-    assert_not_predicate EUC_JP_STRING, :is_utf8?
-    assert_not_predicate INVALID_UTF8_STRING, :is_utf8?
+    assert_true UTF8_STRING.is_utf8?
+    assert_true ASCII_STRING.is_utf8?
+    assert_false EUC_JP_STRING.is_utf8?
+    assert_false INVALID_UTF8_STRING.is_utf8?
   end
 end
 

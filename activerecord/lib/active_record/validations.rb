@@ -77,6 +77,7 @@ module ActiveRecord
     #
     # \Validations with no `:on` option will run no matter the context. \Validations with
     # some `:on` option will only run in the specified context.
+    #: (?untyped) -> bool
     def valid?(context = nil)
       context ||= default_validation_context
       output = super(context)
@@ -91,8 +92,9 @@ module ActiveRecord
       self.class.columns_hash.key?(attribute.to_s) ? send(attribute) : super
     end
 
+    #: () -> bool
     def custom_validation_context? # :nodoc:
-      validation_context && [:create, :update].exclude?(validation_context)
+      !validation_context.nil? && [:create, :update].exclude?(validation_context)
     end
 
   private

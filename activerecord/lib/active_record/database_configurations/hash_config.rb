@@ -58,8 +58,9 @@ module ActiveRecord
       # Determines whether a database configuration is for a replica / readonly
       # connection. If the `replica` key is present in the config, `replica?` will
       # return `true`.
+      #: () -> bool
       def replica?
-        configuration_hash[:replica]
+        !!configuration_hash[:replica]
       end
 
       # The migrations paths for a database configuration. If the `migrations_paths`
@@ -190,6 +191,7 @@ module ActiveRecord
         schema_cache_path || default_schema_cache_path
       end
 
+      #: () -> bool
       def primary? # :nodoc:
         Base.configurations.primary?(name)
       end

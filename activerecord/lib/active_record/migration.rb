@@ -1387,8 +1387,9 @@ module ActiveRecord
       ActiveRecord::ConnectionHandling::DEFAULT_ENV.call
     end
 
+    #: () -> bool
     def protected_environment? # :nodoc:
-      ActiveRecord.protected_environments.include?(last_stored_environment) if last_stored_environment
+      !last_stored_environment.nil? && ActiveRecord.protected_environments.include?(last_stored_environment)
     end
 
     def last_stored_environment # :nodoc:
@@ -1567,8 +1568,9 @@ module ActiveRecord
       end
 
       # Return true if a valid version is not provided.
+      #: () -> bool
       def invalid_target?
-        @target_version && @target_version != 0 && !target
+        !@target_version.nil? && @target_version != 0 && !target
       end
 
       def execute_migration_in_transaction(migration)

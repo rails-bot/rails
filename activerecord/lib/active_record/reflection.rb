@@ -376,18 +376,20 @@ module ActiveRecord
       end
       alias inverse_updates_counter_cache? inverse_which_updates_counter_cache
 
+      #: () -> bool
       def inverse_updates_counter_in_memory?
-        inverse_of && inverse_which_updates_counter_cache == inverse_of
+        !inverse_of.nil? && inverse_which_updates_counter_cache == inverse_of
       end
 
       # Returns whether this association has a counter cache.
       #
       # The counter_cache option must be given on either the owner or inverse
       # association, and the column must be present on the owner.
+      #: () -> bool
       def has_cached_counter?
-        options[:counter_cache] ||
+        !!(options[:counter_cache] ||
           inverse_which_updates_counter_cache && inverse_which_updates_counter_cache.options[:counter_cache] &&
-          active_record.has_attribute?(counter_cache_column)
+          active_record.has_attribute?(counter_cache_column))
       end
 
       # Returns whether this association has a counter cache and its column values were backfilled
@@ -401,6 +403,7 @@ module ActiveRecord
         counter_cache[:active] != false
       end
 
+      #: () -> bool
       def counter_must_be_updated_by_has_many?
         !inverse_updates_counter_in_memory? && has_cached_counter?
       end
@@ -417,8 +420,9 @@ module ActiveRecord
         Relation.create(klass, table:, predicate_builder:)
       end
 
+      #: () -> bool
       def strict_loading?
-        options[:strict_loading]
+        !!options[:strict_loading]
       end
 
       def strict_loading_violation_message(owner)
@@ -827,12 +831,14 @@ module ActiveRecord
         false
       end
 
+      #: () -> bool
       def has_scope?
-        scope
+        !scope.nil?
       end
 
+      #: () -> bool
       def has_inverse?
-        inverse_name
+        !!inverse_name
       end
 
       def polymorphic_inverse_of(associated_class)
@@ -878,8 +884,9 @@ module ActiveRecord
 
       def association_class; raise NotImplementedError; end
 
+      #: () -> bool
       def polymorphic?
-        options[:polymorphic]
+        !!options[:polymorphic]
       end
 
       def polymorphic_name
@@ -948,8 +955,9 @@ module ActiveRecord
 
         # Compares loaded contexts by identity: a context matching the slot's
         # was loaded when the slot was filled, so this needn't load anything.
+        #: (untyped) -> bool
         def current_default_association_route?(slot)
-          slot &&
+          !slot.nil? &&
             slot[0].equal?(active_record.current_schema_context) &&
             slot[2].equal?(slot[1]&.current_schema_context)
         end
@@ -1032,11 +1040,13 @@ module ActiveRecord
         # +automatic_inverse_of+ method is a valid reflection. We must
         # make sure that the reflection's active_record name matches up
         # with the current reflection's klass name.
+        #: (untyped) -> bool
         def valid_inverse_reflection?(reflection)
-          reflection &&
-            reflection != self &&
+          return false unless reflection
+
+          reflection != self &&
             foreign_key == reflection.foreign_key &&
-            klass <= reflection.active_record &&
+            (klass <= reflection.active_record) == true &&
             can_find_inverse_of_automatically?(reflection, true)
         end
 
@@ -1382,8 +1392,9 @@ module ActiveRecord
         source_reflection.join_scopes(table, predicate_builder, klass, record) + super
       end
 
+      #: () -> bool
       def has_scope?
-        scope || options[:source_type] ||
+        !scope.nil? || !!options[:source_type] ||
           source_reflection.has_scope? ||
           through_reflection.has_scope?
       end

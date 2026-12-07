@@ -80,10 +80,12 @@ module ActiveModel
       type.serializable?(value, &block)
     end
 
+    #: () -> bool
     def changed?
       changed_from_assignment? || changed_in_place?
     end
 
+    #: () -> bool
     def changed_in_place?
       has_been_read? && type.changed_in_place?(original_value_for_database, value)
     end
@@ -133,8 +135,9 @@ module ActiveModel
       false
     end
 
+    #: () -> bool
     def has_been_read?
-      defined?(@value)
+      !!defined?(@value)
     end
 
     def ==(other)
@@ -183,8 +186,9 @@ module ActiveModel
         end
       end
 
+      #: () -> bool
       def changed_from_assignment?
-        assigned? && type.changed?(original_value, value, value_before_type_cast)
+        !original_attribute.nil? && type.changed?(original_value, value, value_before_type_cast)
       end
 
       def _value_for_database

@@ -279,11 +279,13 @@ class ValidationsTest < ActiveModel::TestCase
     Topic.validates_presence_of :title
 
     t = Topic.new
-    assert_predicate t, :invalid?
+    assert_true t.invalid?
+    assert_false t.valid?
     assert_predicate t.errors[:title], :any?
 
     t.title = "Things are going to change"
-    assert_not_predicate t, :invalid?
+    assert_false t.invalid?
+    assert_true t.valid?
   end
 
   def test_validation_with_message_as_proc

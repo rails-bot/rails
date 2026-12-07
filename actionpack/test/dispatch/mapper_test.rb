@@ -85,6 +85,24 @@ module ActionDispatch
         assert_equal("GET", fakeset.routes.first.verb)
       end
 
+      def test_shallow_predicate
+        mapper = Mapper.new FakeSet.new
+
+        mapper.resources :posts do
+          assert_false mapper.shallow?
+        end
+
+        mapper.resources :posts, shallow: true do
+          assert_true mapper.shallow?
+        end
+
+        mapper.shallow do
+          mapper.resource :account do
+            assert_false mapper.shallow?
+          end
+        end
+      end
+
       def test_mapping_requirements
         options = {}
         scope = Mapper::Scope.new({})

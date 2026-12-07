@@ -294,8 +294,9 @@ module ActionDispatch
       end
 
       protected
+        #: () -> bool
         def now_is_loaded?
-          @now
+          !@now.nil?
         end
 
       private

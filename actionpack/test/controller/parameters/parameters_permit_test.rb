@@ -53,7 +53,7 @@ class ParametersPermitTest < ActiveSupport::TestCase
   test "if nothing is permitted, the hash becomes empty" do
     params = ActionController::Parameters.new(id: "1234")
     permitted = params.permit
-    assert_predicate permitted, :permitted?
+    assert_true permitted.permitted?
     assert_empty permitted
   end
 
@@ -212,9 +212,9 @@ class ParametersPermitTest < ActiveSupport::TestCase
     assert_filtered_out permitted[:preferences], :injected
     assert_filtered_out permitted, :hacked
 
-    assert_predicate permitted[:preferences], :permitted?
-    assert_predicate permitted[:preferences][:font], :permitted?
-    assert_predicate permitted[:preferences][:dubious][0], :permitted?
+    assert_true permitted[:preferences].permitted?
+    assert_true permitted[:preferences][:font].permitted?
+    assert_true permitted[:preferences][:dubious][0].permitted?
     assert_equal "Source Code Pro", permitted.to_h.dig("preferences", "font", "name")
   end
 
@@ -234,7 +234,7 @@ class ParametersPermitTest < ActiveSupport::TestCase
   test "hashes in array values get wrapped" do
     params = ActionController::Parameters.new(foo: [{}, {}])
     params[:foo].each do |hash|
-      assert_not_predicate hash, :permitted?
+      assert_false hash.permitted?
     end
   end
 
@@ -257,7 +257,7 @@ class ParametersPermitTest < ActiveSupport::TestCase
 
     permitted = params.permit(users: [:id])
     permitted[:users] << { injected: 1 }
-    assert_not_predicate permitted[:users].last, :permitted?
+    assert_false permitted[:users].last.permitted?
   end
 
   test "grow until set rehashes" do
@@ -270,7 +270,7 @@ class ParametersPermitTest < ActiveSupport::TestCase
       permitted[:xx] = list
       assert_equal permitted[:xx], list
     }
-    assert_not_predicate permitted[:users].last, :permitted?
+    assert_false permitted[:users].last.permitted?
   end
 
   test "fetch doesn't raise ParameterMissing exception if there is a default" do
@@ -322,7 +322,7 @@ class ParametersPermitTest < ActiveSupport::TestCase
     params2 = ActionController::Parameters.new(b: 3).permit!
     merged = params1.merge(params2) { |key, old_val, new_val| old_val }
 
-    assert_predicate merged, :permitted?
+    assert_true merged.permitted?
     assert_equal 2, merged[:b]
   end
 
@@ -461,12 +461,12 @@ class ParametersPermitTest < ActiveSupport::TestCase
   test "permit! is recursive" do
     @params[:nested_array] = [[{ x: 2, y: 3 }, { x: 21, y: 42 }]]
     @params.permit!
-    assert_predicate @params, :permitted?
-    assert_predicate @params[:person], :permitted?
-    assert_predicate @params[:person][:name], :permitted?
-    assert_predicate @params[:person][:addresses][0], :permitted?
-    assert_predicate @params[:nested_array][0][0], :permitted?
-    assert_predicate @params[:nested_array][0][1], :permitted?
+    assert_true @params.permitted?
+    assert_true @params[:person].permitted?
+    assert_true @params[:person][:name].permitted?
+    assert_true @params[:person][:addresses][0].permitted?
+    assert_true @params[:nested_array][0][0].permitted?
+    assert_true @params[:nested_array][0][1].permitted?
   end
 
   test "permitted takes a default value when Parameters.permit_all_parameters is set" do
@@ -475,8 +475,8 @@ class ParametersPermitTest < ActiveSupport::TestCase
       age: "32", name: { first: "David", last: "Heinemeier Hansson" }
     })
 
-    assert_predicate params.slice(:person), :permitted?
-    assert_predicate params[:person][:name], :permitted?
+    assert_true params.slice(:person).permitted?
+    assert_true params[:person][:name].permitted?
   ensure
     ActionController::Parameters.permit_all_parameters = false
   end
@@ -559,8 +559,8 @@ class ParametersPermitTest < ActiveSupport::TestCase
 
     params.to_unsafe_h
 
-    assert_not_predicate params, :permitted?
-    assert_not_predicate params[:f], :permitted?
+    assert_false params.permitted?
+    assert_false params[:f].permitted?
   end
 
   test "to_h and to_unsafe_h return copies that do not share nested collections with the parameters" do

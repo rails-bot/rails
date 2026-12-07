@@ -99,6 +99,7 @@ module ActiveRecord
           super(*EncryptedQuery.process_arguments(self, args, true))
         end
 
+        #: (*untyped) -> bool
         def exists?(*args)
           super(*EncryptedQuery.process_arguments(self, args, true))
         end

@@ -426,6 +426,14 @@ class ResponseTest < ActiveSupport::TestCase
     assert_equal({ "user_name" => "david", "login" => nil }, @response.cookies)
   end
 
+  test "etag? is false without an ETag" do
+    resp = ActionDispatch::Response.new
+
+    assert_false resp.etag?
+    assert_false resp.weak_etag?
+    assert_false resp.strong_etag?
+  end
+
   test "read ETag and Cache-Control" do
     resp = ActionDispatch::Response.new.tap { |response|
       response.cache_control[:public] = true
@@ -434,7 +442,7 @@ class ResponseTest < ActiveSupport::TestCase
     }
     resp.to_a
 
-    assert_predicate resp, :etag?
+    assert_true resp.etag?
     assert_predicate resp, :weak_etag?
     assert_not_predicate resp, :strong_etag?
     assert_equal('W/"202cb962ac59075b964b07152d234b70"', resp.etag)
@@ -452,7 +460,7 @@ class ResponseTest < ActiveSupport::TestCase
     }
     resp.to_a
 
-    assert_predicate resp, :etag?
+    assert_true resp.etag?
     assert_not_predicate resp, :weak_etag?
     assert_predicate resp, :strong_etag?
     assert_equal('"202cb962ac59075b964b07152d234b70"', resp.etag)

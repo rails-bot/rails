@@ -86,10 +86,12 @@ module ActiveRecord
         ActiveSupport::IsolatedExecutionState[:active_record_preserve_lock_version_on_touch] = prior
       end
 
+      #: () -> bool
       def self.preserving_lock_version_on_touch? # :nodoc:
-        ActiveSupport::IsolatedExecutionState[:active_record_preserve_lock_version_on_touch]
+        ActiveSupport::IsolatedExecutionState[:active_record_preserve_lock_version_on_touch] == true
       end
 
+      #: () -> bool
       def locking_enabled? # :nodoc:
         self.class.locking_enabled?
       end
@@ -167,8 +169,9 @@ module ActiveRecord
           end
         end
 
+        #: () -> bool
         def _skip_locking_column_on_touch?
-          @_skip_locking_column_on_touch || Optimistic.preserving_lock_version_on_touch?
+          @_skip_locking_column_on_touch == true || Optimistic.preserving_lock_version_on_touch?
         end
 
         def destroy_row
@@ -207,8 +210,9 @@ module ActiveRecord
           # Returns true if the `lock_optimistically` flag is set to true
           # (which it is, by default) and the table includes the
           # `locking_column` column (defaults to `lock_version`).
+          #: () -> bool
           def locking_enabled?
-            lock_optimistically && columns_hash[locking_column]
+            !!lock_optimistically && columns_hash.key?(locking_column)
           end
 
           # Set the column to use for optimistic locking. Defaults to `lock_version`.

@@ -298,6 +298,7 @@ module ActionController
         end
       end
 
+      #: (untyped) -> bool
       def _url_host_allowed?(url)
         url_to_s = url.to_s
         host = URI(url_to_s).host
@@ -305,7 +306,7 @@ module ActionController
         if host.nil?
           url_to_s.start_with?("/") && !url_to_s.start_with?("//")
         else
-          host == request.host || self.class.allowed_redirect_hosts_permissions&.allows?(host)
+          host == request.host || self.class.allowed_redirect_hosts_permissions&.allows?(host) == true
         end
       rescue ArgumentError, URI::Error
         false

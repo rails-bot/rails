@@ -197,6 +197,21 @@ class SyncLogSubscriberTest < ActiveSupport::TestCase
     assert_not_empty @logger.logged(:debug)
   end
 
+  def test_silenced
+    MyLogSubscriber.logger = @logger
+    @logger.level = Logger::INFO
+    MyLogSubscriber.attach_to :my_log_subscriber, @log_subscriber
+
+    assert_true @log_subscriber.silenced?("debug_only.my_log_subscriber")
+    assert_false @log_subscriber.silenced?("some_event.my_log_subscriber")
+
+    @logger.level = Logger::DEBUG
+    assert_false @log_subscriber.silenced?("debug_only.my_log_subscriber")
+
+    ActiveSupport::LogSubscriber.logger = nil
+    assert_true @log_subscriber.silenced?("some_event.my_log_subscriber")
+  end
+
   class MockSemanticLogger < MockLogger
     LEVELS = [:debug, :info].freeze
     def level

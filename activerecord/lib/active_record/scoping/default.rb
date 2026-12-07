@@ -56,8 +56,9 @@ module ActiveRecord
         end
 
         # Are there attributes associated with this scope?
+        #: () -> bool
         def scope_attributes? # :nodoc:
-          super || has_default_scope?
+          !!super || has_default_scope?
         end
 
         # Whether the model has a default scope, either declared with
@@ -192,12 +193,14 @@ module ActiveRecord
           # If all_queries is true, check if the default_scope object has
           # all_queries set, then execute on all queries; select, insert, update,
           # delete, and reload.
+          #: (untyped, untyped) -> bool
           def execute_scope?(all_queries, default_scope_obj)
-            all_queries.nil? || all_queries && default_scope_obj.all_queries
+            all_queries.nil? || !!(all_queries && default_scope_obj.all_queries)
           end
 
+          #: () -> bool
           def ignore_default_scope?
-            ScopeRegistry.ignore_default_scope(base_class)
+            ScopeRegistry.ignore_default_scope(base_class) == true
           end
 
           def ignore_default_scope=(ignore)

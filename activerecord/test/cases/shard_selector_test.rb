@@ -9,7 +9,7 @@ module ActiveRecord
   class ShardSelectorTest < ActiveRecord::TestCase
     def test_middleware_locks_to_shard_by_default
       middleware = ActiveRecord::Middleware::ShardSelector.new(lambda { |env|
-        assert_predicate ActiveRecord::Base, :shard_swapping_prohibited?
+        assert_true ActiveRecord::Base.shard_swapping_prohibited?
         [200, {}, ["body"]]
       }, ->(*) { :shard_one })
 
@@ -18,7 +18,7 @@ module ActiveRecord
 
     def test_middleware_can_turn_off_lock_option
       middleware = ActiveRecord::Middleware::ShardSelector.new(lambda { |env|
-        assert_not_predicate ActiveRecord::Base, :shard_swapping_prohibited?
+        assert_false ActiveRecord::Base.shard_swapping_prohibited?
         [200, {}, ["body"]]
       }, ->(*) { :shard_one }, { lock: false })
 

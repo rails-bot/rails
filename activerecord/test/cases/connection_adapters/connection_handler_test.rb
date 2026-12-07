@@ -19,6 +19,13 @@ module ActiveRecord
         clean_up_connection_handler
       end
 
+      def test_connection_descriptor_primary_class_returns_a_boolean
+        assert_true ConnectionHandler::ConnectionDescriptor.new("Example", true).primary_class?
+        assert_false ConnectionHandler::ConnectionDescriptor.new("Example").primary_class?
+        assert_false ConnectionHandler::ConnectionDescriptor.new("Example", nil).primary_class?
+        assert_true ConnectionHandler::ConnectionDescriptor.new("Example", :primary).primary_class?
+      end
+
       def test_default_env_fall_back_to_default_env_when_rails_env_or_rack_env_is_empty_string
         original_rails_env = ENV["RAILS_ENV"]
         original_rack_env  = ENV["RACK_ENV"]

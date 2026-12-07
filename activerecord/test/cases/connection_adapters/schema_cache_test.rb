@@ -64,10 +64,10 @@ module ActiveRecord
 
       def test_cached?
         cache = new_bound_reflection
-        assert_not cache.cached?("courses")
+        assert_false cache.cached?("courses")
 
         cache.columns("courses").size
-        assert cache.cached?("courses")
+        assert_true cache.cached?("courses")
 
         Tempfile.create(["schema_cache-", ".yml"]) do |tempfile|
           cache.dump_to(tempfile.path)
@@ -78,14 +78,14 @@ module ActiveRecord
 
           # `check_schema_cache_dump_version` forces us to have an active connection
           # to load the cache.
-          assert_not reflection.cached?("courses")
+          assert_false reflection.cached?("courses")
 
           # If we disable it we can load the cache
           SchemaReflection.with(check_schema_cache_dump_version: false) do
-            assert reflection.cached?("courses")
+            assert_true reflection.cached?("courses")
 
             cache = BoundSchemaReflection.new(reflection, :__unused_pool__)
-            assert cache.cached?("courses")
+            assert_true cache.cached?("courses")
           end
         end
       end
@@ -312,8 +312,8 @@ module ActiveRecord
       end
 
       def test_data_source_exist
-        assert @cache.data_source_exists?("courses")
-        assert_not @cache.data_source_exists?("foo")
+        assert_true @cache.data_source_exists?("courses")
+        assert_false @cache.data_source_exists?("foo")
       end
 
       def test_clear_data_source_cache
@@ -436,7 +436,7 @@ module ActiveRecord
             assert_equal "id", cache.primary_keys("courses")
             assert_equal 1, cache.indexes("courses").size
 
-            assert_nil cache.data_source_exists?("professors"), "expected professors to not be in the cached data_sources"
+            assert_false cache.data_source_exists?("professors"), "expected professors to not be in the cached data_sources"
             assert_raises ActiveRecord::StatementInvalid do
               cache.columns("professors")
             end

@@ -51,8 +51,9 @@ module ActionDispatch # :nodoc:
       end
 
       private
+        #: (untyped) -> bool
         def policy_present?(headers)
-          headers[ActionDispatch::Constants::FEATURE_POLICY]
+          !headers[ActionDispatch::Constants::FEATURE_POLICY].nil?
         end
 
         def policy_empty?(policy)

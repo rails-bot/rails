@@ -574,8 +574,9 @@ module ActiveRecord
         @@all_cached_fixtures[connection_pool]
       end
 
+      #: (ActiveRecord::ConnectionAdapters::ConnectionPool, String) -> bool
       def fixture_is_cached?(connection_pool, table_name)
-        cache_for_connection_pool(connection_pool)[table_name]
+        cache_for_connection_pool(connection_pool).key?(table_name)
       end
 
       def cached_fixtures(connection_pool, keys_to_fetch = nil)

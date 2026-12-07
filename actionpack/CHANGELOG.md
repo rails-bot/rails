@@ -1,3 +1,19 @@
+*   Make Action Pack predicates return `true` or `false`.
+
+    These predicates returned the value they tested, or `nil`, and now
+    return a boolean. Truthiness is unchanged:
+
+    * `AbstractController::Base#available_action?`
+    * `AbstractController::Base#performed?` and `ActionController::Metal#performed?`
+    * `AbstractController::Caching::Fragments#fragment_exist?`
+    * `ActionController::MimeResponds::Collector#any_response?`
+    * `ActionDispatch::Request#etag_matches?`
+    * `ActionDispatch::Response#etag?`, `#weak_etag?` and `#strong_etag?`
+    * `ActionDispatch::ExceptionWrapper#has_cause?`
+    * `ActionDispatch::Routing::RouteSet::NamedRouteCollection#key?`
+
+    *Rafael Mendonça França*
+
 *   Fix per-form CSRF tokens for forms with a relative action.
 
     The token of a form such as `form_with url: "search"` was generated for the

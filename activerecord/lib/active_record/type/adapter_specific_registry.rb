@@ -89,6 +89,7 @@ module ActiveRecord
           (self.adapter.nil? || adapter == self.adapter)
         end
 
+        #: (ActiveRecord::Type::Registration) -> bool
         def conflicts_with?(other)
           same_priority_except_adapter?(other) &&
             has_adapter_conflict?(other)
@@ -98,9 +99,10 @@ module ActiveRecord
           priority_except_adapter == other.priority_except_adapter
         end
 
+        #: (ActiveRecord::Type::Registration) -> bool
         def has_adapter_conflict?(other)
-          (override.nil? && other.adapter) ||
-            (adapter && other.override.nil?)
+          (override.nil? && !other.adapter.nil?) ||
+            (!adapter.nil? && other.override.nil?)
         end
     end
 

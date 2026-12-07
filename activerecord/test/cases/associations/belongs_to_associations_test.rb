@@ -184,11 +184,11 @@ class BelongsToAssociationsTest < ActiveRecord::TestCase
     post = PostWithAliasedAuthorId.find(posts(:welcome).id)
     post.writer_id = authors(:mary).id
 
-    assert_predicate post, :author_changed?
+    assert_true post.author_changed?
 
     post.save!
 
-    assert_not_predicate post, :author_changed?
+    assert_false post.author_changed?
     assert_predicate post, :author_previously_changed?
   end
 
@@ -2126,98 +2126,98 @@ class BelongsToAssociationsTest < ActiveRecord::TestCase
   test "tracking change from one persisted record to another" do
     node = nodes(:child_one_of_a)
     assert_not_nil node.parent
-    assert_not node.parent_changed?
+    assert_false node.parent_changed?
     assert_not node.parent_previously_changed?
 
     node.parent = nodes(:grandparent)
-    assert_predicate node, :parent_changed?
+    assert_true node.parent_changed?
     assert_not node.parent_previously_changed?
 
     node.save!
-    assert_not node.parent_changed?
+    assert_false node.parent_changed?
     assert_predicate node, :parent_previously_changed?
   end
 
   test "tracking change from persisted record to new record" do
     node = nodes(:child_one_of_a)
     assert_not_nil node.parent
-    assert_not node.parent_changed?
+    assert_false node.parent_changed?
     assert_not node.parent_previously_changed?
 
     node.parent = Node.new(tree: node.tree, parent: nodes(:parent_a), name: "Child three")
-    assert_predicate node, :parent_changed?
+    assert_true node.parent_changed?
     assert_not node.parent_previously_changed?
 
     node.save!
-    assert_not node.parent_changed?
+    assert_false node.parent_changed?
     assert_predicate node, :parent_previously_changed?
   end
 
   test "tracking change from persisted record to nil" do
     node = nodes(:child_one_of_a)
     assert_not_nil node.parent
-    assert_not node.parent_changed?
+    assert_false node.parent_changed?
     assert_not node.parent_previously_changed?
 
     node.parent = nil
-    assert_predicate node, :parent_changed?
+    assert_true node.parent_changed?
     assert_not node.parent_previously_changed?
 
     node.save!
-    assert_not node.parent_changed?
+    assert_false node.parent_changed?
     assert_predicate node, :parent_previously_changed?
   end
 
   test "tracking change from nil to persisted record" do
     node = nodes(:grandparent)
     assert_nil node.parent
-    assert_not node.parent_changed?
+    assert_false node.parent_changed?
     assert_not node.parent_previously_changed?
 
     node.parent = Node.create!(tree: node.tree, name: "Great-grandparent")
-    assert_predicate node, :parent_changed?
+    assert_true node.parent_changed?
     assert_not node.parent_previously_changed?
 
     node.save!
-    assert_not node.parent_changed?
+    assert_false node.parent_changed?
     assert_predicate node, :parent_previously_changed?
   end
 
   test "tracking change from nil to new record" do
     node = nodes(:grandparent)
     assert_nil node.parent
-    assert_not node.parent_changed?
+    assert_false node.parent_changed?
     assert_not node.parent_previously_changed?
 
     node.parent = Node.new(tree: node.tree, name: "Great-grandparent")
-    assert_predicate node, :parent_changed?
+    assert_true node.parent_changed?
     assert_not node.parent_previously_changed?
 
     node.save!
-    assert_not node.parent_changed?
+    assert_false node.parent_changed?
     assert_predicate node, :parent_previously_changed?
   end
 
   test "tracking polymorphic changes" do
     comment = comments(:greetings)
     assert_nil comment.author
-    assert_not comment.author_changed?
+    assert_false comment.author_changed?
     assert_not comment.author_previously_changed?
 
     comment.author = authors(:david)
-    assert_predicate comment, :author_changed?
+    assert_true comment.author_changed?
 
     comment.save!
-    assert_not comment.author_changed?
+    assert_false comment.author_changed?
     assert_predicate comment, :author_previously_changed?
 
     assert_equal authors(:david).id, companies(:first_firm).id
 
     comment.author = companies(:first_firm)
-    assert_predicate comment, :author_changed?
+    assert_true comment.author_changed?
 
     comment.save!
-    assert_not comment.author_changed?
+    assert_false comment.author_changed?
     assert_predicate comment, :author_previously_changed?
   end
 
@@ -2227,15 +2227,15 @@ class BelongsToAssociationsTest < ActiveRecord::TestCase
     book = Cpk::Book.create!(id: [3, 4], order: old_order)
     book.reload
 
-    assert_not book.order_changed?
+    assert_false book.order_changed?
     assert_not book.order_previously_changed?
 
     book.order = new_order
-    assert book.order_changed?
+    assert_true book.order_changed?
     assert_not book.order_previously_changed?
 
     book.save!
-    assert_not book.order_changed?
+    assert_false book.order_changed?
     assert book.order_previously_changed?
   end
 

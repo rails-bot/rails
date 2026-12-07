@@ -648,8 +648,9 @@ module ActionDispatch
             end
           end
 
+          #: (untyped) -> bool
           def rails_app?(app)
-            app.is_a?(Class) && app < Rails::Railtie
+            app.is_a?(Class) && !!(app < Rails::Railtie)
           end
 
           def app_name(app, rails_app)
@@ -1380,8 +1381,9 @@ module ActionDispatch
             "#{path}/:#{nested_param}"
           end
 
+          #: () -> bool
           def shallow?
-            @shallow
+            @shallow == true
           end
 
           def singleton?; false; end
@@ -1792,9 +1794,9 @@ module ActionDispatch
           @scope = @scope.parent
         end
 
-        #: () -> bool?
+        #: () -> bool
         def shallow?
-          !parent_resource.singleton? && @scope[:shallow]
+          !parent_resource.singleton? && @scope[:shallow] == true
         end
 
         # Loads another routes file with the given `name` located inside the
@@ -1971,8 +1973,9 @@ module ActionDispatch
             options.merge scope_action_options(method)
           end
 
+          #: (Hash[Symbol, untyped]) -> bool
           def action_options?(options)
-            options[:only] || options[:except]
+            !!(options[:only] || options[:except])
           end
 
           def scope_action_options(method)
@@ -2036,8 +2039,9 @@ module ActionDispatch
             }.count { |node| node.frame[:scope_level_resource].shallow? }
           end
 
+          #: () -> bool
           def param_constraint?
-            @scope[:constraints] && @scope[:constraints][parent_resource.param].is_a?(Regexp)
+            !@scope[:constraints].nil? && @scope[:constraints][parent_resource.param].is_a?(Regexp)
           end
 
           def param_constraint

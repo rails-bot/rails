@@ -62,13 +62,14 @@ module ActiveRecord
       class ConnectionDescriptor # :nodoc:
         def initialize(name, primary = false)
           @name = name
-          @primary = primary
+          @primary = !!primary
         end
 
         def name
           primary_class? ? "ActiveRecord::Base" : @name
         end
 
+        #: () -> bool
         def primary_class?
           @primary
         end

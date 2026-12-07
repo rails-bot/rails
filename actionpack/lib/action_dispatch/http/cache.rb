@@ -31,11 +31,12 @@ module ActionDispatch
           if_modified_since && modified_at && if_modified_since >= modified_at
         end
 
+        #: (String?) -> bool
         def etag_matches?(etag)
-          if etag
-            validators = if_none_match_etags
-            validators.include?(etag) || validators.include?("*")
-          end
+          return false unless etag
+
+          validators = if_none_match_etags
+          validators.include?(etag) || validators.include?("*")
         end
 
         # Check response freshness (`Last-Modified` and `ETag`) against request
@@ -236,7 +237,8 @@ module ActionDispatch
           set_header "ETag", generate_strong_etag(strong_validators)
         end
 
-        def etag?; etag; end
+        #: () -> bool
+        def etag?; !etag.nil?; end
 
         # True if an ETag is set, and it's a weak validator (preceded with `W/`).
         def weak_etag?

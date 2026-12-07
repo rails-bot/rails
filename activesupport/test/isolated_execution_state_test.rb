@@ -123,17 +123,17 @@ class IsolatedExecutionStateTest < ActiveSupport::TestCase
 
   test "#key? returns true for existing key" do
     ActiveSupport::IsolatedExecutionState[:test] = 42
-    assert ActiveSupport::IsolatedExecutionState.key?(:test)
+    assert_true ActiveSupport::IsolatedExecutionState.key?(:test)
   end
 
   test "#key? returns false for non-existing key" do
-    assert_not ActiveSupport::IsolatedExecutionState.key?(:nonexistent)
+    assert_false ActiveSupport::IsolatedExecutionState.key?(:nonexistent)
   end
 
-  test "#key? returns false/nil when no state initialized" do
+  test "#key? returns false when no state initialized" do
     ActiveSupport::IsolatedExecutionState.clear
     Thread.current.active_support_execution_state = nil
-    assert_not ActiveSupport::IsolatedExecutionState.key?(:anything)
+    assert_false ActiveSupport::IsolatedExecutionState.key?(:anything)
   end
 
   test "#delete removes key and returns its value" do

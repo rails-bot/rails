@@ -304,14 +304,16 @@ module ActiveRecord
       new_record? || has_changes_to_save? || marked_for_destruction? || nested_records_changed_for_autosave?
     end
 
+    #: (untyped) -> bool
     def validating_belongs_to_for?(association)
       @validating_belongs_to_for ||= {}
-      @validating_belongs_to_for[association]
+      @validating_belongs_to_for[association] == true
     end
 
+    #: (untyped) -> bool
     def autosaving_belongs_to_for?(association)
       @autosaving_belongs_to_for ||= {}
-      @autosaving_belongs_to_for[association]
+      @autosaving_belongs_to_for[association] == true
     end
 
     private
@@ -396,6 +398,7 @@ module ActiveRecord
       # Returns whether or not the association is valid and applies any errors to
       # the parent, `self`, if it wasn't. Skips any `:autosave`
       # enabled records if they're marked_for_destruction? or destroyed.
+      #: (untyped, untyped) -> bool
       def association_valid?(association, record)
         return true if record.destroyed? || (association.options[:autosave] && record.marked_for_destruction?)
 
@@ -411,7 +414,7 @@ module ActiveRecord
         end
 
         if association.options[:autosave]
-          return if equal?(record)
+          return false if equal?(record)
 
           associated_errors.each { |error|
             errors.objects.append(

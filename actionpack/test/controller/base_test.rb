@@ -176,9 +176,9 @@ class ControllerInstanceTests < ActiveSupport::TestCase
   end
 
   def test_performed?
-    assert_not_predicate @empty, :performed?
+    assert_false @empty.performed?
     @empty.response_body = ["sweet"]
-    assert_predicate @empty, :performed?
+    assert_true @empty.performed?
   end
 
   def test_empty_controller_action_methods

@@ -195,7 +195,7 @@ module ActiveRecord
         @alias_attributes_mass_generated = true
       end
 
-      #: () -> bool?
+      #: () -> bool
       def alias_attributes_mass_generated? # :nodoc:
         @alias_attributes_mass_generated
       end
@@ -348,6 +348,7 @@ module ActiveRecord
         attribute_types.key?(attr_name)
       end
 
+      #: (String) -> bool
       def _has_attribute?(attr_name) # :nodoc:
         attribute_types.key?(attr_name)
       end

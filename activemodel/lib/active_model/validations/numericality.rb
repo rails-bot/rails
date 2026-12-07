@@ -123,8 +123,9 @@ module ActiveModel
         filtered
       end
 
+      #: (untyped) -> bool
       def allow_only_integer?(record)
-        resolve_value(record, options[:only_integer])
+        !!resolve_value(record, options[:only_integer])
       end
 
       def prepare_value_for_validation(value, record, attr_name)
@@ -148,6 +149,7 @@ module ActiveModel
         raw_value || value
       end
 
+      #: (untyped, Symbol | String) -> bool
       def record_attribute_changed_in_place?(record, attr_name)
         record.respond_to?(:attribute_changed_in_place?) &&
           record.attribute_changed_in_place?(attr_name.to_s)

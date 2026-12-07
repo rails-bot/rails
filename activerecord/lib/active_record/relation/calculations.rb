@@ -416,8 +416,9 @@ module ActiveRecord
         (column_names.map(&:to_s) - model.attribute_names - model.attribute_aliases.keys).empty?
       end
 
+      #: (untyped) -> bool
       def has_include?(column_name)
-        eager_loading? || (includes_values.present? && column_name && column_name != :all)
+        eager_loading? || (includes_values.present? && !column_name.nil? && column_name != :all)
       end
 
       def perform_calculation(operation, column_name)
@@ -669,11 +670,12 @@ module ActiveRecord
         end
       end
 
+      #: (untyped, untyped, untyped) -> bool
       def build_count_subquery?(operation, column_name, distinct)
         # SQLite and older MySQL does not support `COUNT DISTINCT` with `*` or
         # multiple columns, so we need to use subquery for this.
         operation == "count" &&
-          (((column_name == :all || select_values.many?) && distinct) || has_limit_or_offset?)
+          (((column_name == :all || select_values.many?) && !!distinct) || has_limit_or_offset?)
       end
 
       def build_count_subquery(relation, column_name, distinct)

@@ -39,8 +39,10 @@ module ActiveSupport
         state[key] = value
       end
 
+      #: (untyped) -> bool
       def key?(key)
-        @scope.current.active_support_execution_state&.key?(key)
+        state = @scope.current.active_support_execution_state
+        !state.nil? && state.key?(key)
       end
 
       def delete(key)

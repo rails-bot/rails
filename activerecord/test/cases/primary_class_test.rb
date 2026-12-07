@@ -23,8 +23,8 @@ class PrimaryClassTest < ActiveRecord::TestCase
   def test_application_record_is_used_if_no_primary_class_is_set
     Object.const_set(:ApplicationRecord, ApplicationRecord)
 
-    assert_predicate ApplicationRecord, :primary_class?
-    assert_predicate ApplicationRecord, :application_record_class?
+    assert_true ApplicationRecord.primary_class?
+    assert_true ApplicationRecord.application_record_class?
     assert_predicate ApplicationRecord, :abstract_class?
   ensure
     ActiveRecord.application_record_class = nil
@@ -34,16 +34,16 @@ class PrimaryClassTest < ActiveRecord::TestCase
   def test_primary_class_and_primary_abstract_class_behavior
     PrimaryClassTest::PrimaryAppRecord.primary_abstract_class
 
-    assert_predicate PrimaryClassTest::PrimaryAppRecord, :primary_class?
-    assert_predicate PrimaryClassTest::PrimaryAppRecord, :application_record_class?
+    assert_true PrimaryClassTest::PrimaryAppRecord.primary_class?
+    assert_true PrimaryClassTest::PrimaryAppRecord.application_record_class?
     assert_predicate PrimaryClassTest::PrimaryAppRecord, :abstract_class?
 
-    assert_not_predicate AnotherAppRecord, :primary_class?
-    assert_not_predicate AnotherAppRecord, :application_record_class?
+    assert_false AnotherAppRecord.primary_class?
+    assert_false AnotherAppRecord.application_record_class?
     assert_predicate AnotherAppRecord, :abstract_class?
 
-    assert_predicate ActiveRecord::Base, :primary_class?
-    assert_not_predicate ActiveRecord::Base, :application_record_class?
+    assert_true ActiveRecord::Base.primary_class?
+    assert_false ActiveRecord::Base.application_record_class?
     assert_not_predicate ActiveRecord::Base, :abstract_class?
   ensure
     ActiveRecord.application_record_class = nil
@@ -63,16 +63,16 @@ class PrimaryClassTest < ActiveRecord::TestCase
     PrimaryClassTest::PrimaryAppRecord.primary_abstract_class
     Object.const_set(:ApplicationRecord, ApplicationRecord)
 
-    assert_predicate PrimaryClassTest::PrimaryAppRecord, :primary_class?
-    assert_predicate PrimaryClassTest::PrimaryAppRecord, :application_record_class?
+    assert_true PrimaryClassTest::PrimaryAppRecord.primary_class?
+    assert_true PrimaryClassTest::PrimaryAppRecord.application_record_class?
     assert_predicate PrimaryClassTest::PrimaryAppRecord, :abstract_class?
 
-    assert_not_predicate ApplicationRecord, :primary_class?
-    assert_not_predicate ApplicationRecord, :application_record_class?
+    assert_false ApplicationRecord.primary_class?
+    assert_false ApplicationRecord.application_record_class?
     assert_predicate ApplicationRecord, :abstract_class?
 
-    assert_predicate ActiveRecord::Base, :primary_class?
-    assert_not_predicate ActiveRecord::Base, :application_record_class?
+    assert_true ActiveRecord::Base.primary_class?
+    assert_false ActiveRecord::Base.application_record_class?
     assert_not_predicate ActiveRecord::Base, :abstract_class?
   ensure
     ActiveRecord.application_record_class = nil
@@ -82,18 +82,18 @@ class PrimaryClassTest < ActiveRecord::TestCase
   def test_setting_primary_abstract_class_explicitly_wins_over_application_record_set_implicitly
     Object.const_set(:ApplicationRecord, ApplicationRecord)
 
-    assert_predicate ApplicationRecord, :primary_class?
-    assert_predicate ApplicationRecord, :application_record_class?
+    assert_true ApplicationRecord.primary_class?
+    assert_true ApplicationRecord.application_record_class?
     assert_predicate ApplicationRecord, :abstract_class?
 
     PrimaryClassTest::PrimaryAppRecord.primary_abstract_class
 
-    assert_predicate PrimaryClassTest::PrimaryAppRecord, :primary_class?
-    assert_predicate PrimaryClassTest::PrimaryAppRecord, :application_record_class?
+    assert_true PrimaryClassTest::PrimaryAppRecord.primary_class?
+    assert_true PrimaryClassTest::PrimaryAppRecord.application_record_class?
     assert_predicate PrimaryClassTest::PrimaryAppRecord, :abstract_class?
 
-    assert_not_predicate ApplicationRecord, :primary_class?
-    assert_not_predicate ApplicationRecord, :application_record_class?
+    assert_false ApplicationRecord.primary_class?
+    assert_false ApplicationRecord.application_record_class?
     assert_predicate ApplicationRecord, :abstract_class?
   ensure
     ActiveRecord.application_record_class = nil
@@ -106,8 +106,8 @@ class PrimaryClassTest < ActiveRecord::TestCase
 
       ApplicationRecord.connects_to(database: { writing: :arunit, reading: :arunit })
 
-      assert_predicate ApplicationRecord, :primary_class?
-      assert_predicate ApplicationRecord, :application_record_class?
+      assert_true ApplicationRecord.primary_class?
+      assert_true ApplicationRecord.application_record_class?
       assert_equal ActiveRecord::Base.lease_connection, ApplicationRecord.lease_connection
     ensure
       ApplicationRecord.remove_connection
@@ -121,8 +121,8 @@ class PrimaryClassTest < ActiveRecord::TestCase
 
       PrimaryClassTest::PrimaryAppRecord.connects_to(database: { writing: :arunit, reading: :arunit })
 
-      assert_predicate PrimaryClassTest::PrimaryAppRecord, :primary_class?
-      assert_predicate PrimaryClassTest::PrimaryAppRecord, :application_record_class?
+      assert_true PrimaryClassTest::PrimaryAppRecord.primary_class?
+      assert_true PrimaryClassTest::PrimaryAppRecord.application_record_class?
       assert_predicate PrimaryClassTest::PrimaryAppRecord, :abstract_class?
       assert_equal ActiveRecord::Base.lease_connection, PrimaryClassTest::PrimaryAppRecord.lease_connection
     ensure

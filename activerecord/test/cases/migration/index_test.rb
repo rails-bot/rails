@@ -39,6 +39,13 @@ module ActiveRecord
         assert connection.index_name_exists?(table_name, "new_idx")
       end
 
+      def test_index_name_exists
+        connection.add_index(table_name, [:foo], name: "foo_idx")
+
+        assert_true connection.index_name_exists?(table_name, "foo_idx")
+        assert_false connection.index_name_exists?(table_name, "missing_idx")
+      end
+
       def test_adapter_specific_attributes_are_readable_on_every_adapter
         connection.add_index(table_name, [:foo, :bar], name: "shared_idx")
         index = connection.indexes(table_name).find { |i| i.name == "shared_idx" }

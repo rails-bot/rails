@@ -740,6 +740,7 @@ module ActiveRecord
         false
       end
 
+      #: (ActiveRecord::ConnectionAdapters::Column) -> bool
       def return_value_after_insert?(column) # :nodoc:
         column.auto_populated_on_insert?
       end
@@ -1161,8 +1162,9 @@ module ActiveRecord
       TYPE_MAP = Type::TypeMap.new.tap { |m| initialize_type_map(m) }
       EXTENDED_TYPE_MAPS = Concurrent::Map.new
 
+      #: (Exception, ActiveRecord::ConnectionAdapters::RetryBudget?) -> bool
       def retryable_failure?(exception, budget) # :nodoc:
-        budget&.available? &&
+        !budget.nil? && budget.available? &&
           (retryable_query_error?(exception) ||
             (budget.reconnectable? && retryable_connection_error?(exception)))
       end

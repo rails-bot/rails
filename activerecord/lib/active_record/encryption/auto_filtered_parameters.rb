@@ -58,8 +58,9 @@ module ActiveRecord
           end
         end
 
+        #: (String) -> bool
         def excluded_from_filter_parameters?(filter_parameter)
-          ActiveRecord::Encryption.config.excluded_from_filter_parameters.find { |excluded_filter| excluded_filter.to_s == filter_parameter }
+          ActiveRecord::Encryption.config.excluded_from_filter_parameters.any? { |excluded_filter| excluded_filter.to_s == filter_parameter }
         end
     end
   end

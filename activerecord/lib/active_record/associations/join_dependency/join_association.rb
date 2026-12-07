@@ -90,16 +90,18 @@ module ActiveRecord
           first.association_route_for_join(adjacent&.klass || parent_klass, destination_class: base_klass).destination_key
         end
 
+        #: () -> bool
         def readonly?
           return @readonly if defined?(@readonly)
 
-          @readonly = reflection.scope && reflection.scope_for(base_klass.unscoped).readonly_value
+          @readonly = !!(reflection.scope && reflection.scope_for(base_klass.unscoped).readonly_value)
         end
 
+        #: () -> bool
         def strict_loading?
           return @strict_loading if defined?(@strict_loading)
 
-          @strict_loading = reflection.scope && reflection.scope_for(base_klass.unscoped).strict_loading_value
+          @strict_loading = !!(reflection.scope && reflection.scope_for(base_klass.unscoped).strict_loading_value)
         end
 
         private

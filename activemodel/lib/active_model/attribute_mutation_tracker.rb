@@ -47,6 +47,7 @@ module ActiveModel
         (OPTION_NOT_GIVEN == to || fetch_value(attr_name) == type_cast(attr_name, to))
     end
 
+    #: (String) -> bool
     def changed_in_place?(attr_name)
       attributes[attr_name].changed_in_place?
     end

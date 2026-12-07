@@ -269,8 +269,10 @@ module ActiveRecord
     end
 
     # Determine whether or not shard swapping is currently prohibited
+    #: () -> bool
     def shard_swapping_prohibited?
-      ActiveSupport::IsolatedExecutionState[:active_record_prohibit_shard_swapping]&.include?(connection_specification_name)
+      prohibited = ActiveSupport::IsolatedExecutionState[:active_record_prohibit_shard_swapping]
+      !prohibited.nil? && prohibited.include?(connection_specification_name)
     end
 
     # Prevent writing to the database regardless of role.
@@ -372,6 +374,7 @@ module ActiveRecord
       @connection_specification_name
     end
 
+    #: () -> bool
     def primary_class? # :nodoc:
       self == Base || application_record_class?
     end
