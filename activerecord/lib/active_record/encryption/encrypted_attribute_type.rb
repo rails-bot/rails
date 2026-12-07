@@ -44,8 +44,9 @@ module ActiveRecord
         end
       end
 
+      #: (untyped) -> bool
       def encrypted?(value)
-        with_context { encryptor.encrypted? value }
+        with_context { !!encryptor.encrypted?(value) }
       end
 
       def changed_in_place?(raw_old_value, new_value)
@@ -131,6 +132,7 @@ module ActiveRecord
           end
         end
 
+        #: () -> bool
         def serialize_with_oldest?
           return @serialize_with_oldest if defined?(@serialize_with_oldest)
 

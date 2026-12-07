@@ -34,6 +34,7 @@ module ActiveRecord
 
       define_method(:inspect, Kernel.instance_method(:inspect))
 
+      #: (untyped, untyped) -> bool
       def changed_in_place?(raw_old_value, value)
         return false if value.nil?
 

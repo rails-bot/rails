@@ -1383,6 +1383,18 @@ module ActiveRecord
         assert_not_equal rowid_column, regular_column
       end
 
+      def test_unset_auto_increment_is_equal_to_false
+        cast_type = @conn.lookup_cast_type("integer")
+        type_metadata = SqlTypeMetadata.new(sql_type: "integer", type: :integer)
+
+        unset_column = SQLite3::Column.new("id", cast_type, nil, type_metadata, true, nil, auto_increment: nil)
+        false_column = SQLite3::Column.new("id", cast_type, nil, type_metadata, true, nil, auto_increment: false)
+
+        assert_false unset_column.auto_increment?
+        assert_equal unset_column, false_column
+        assert_equal unset_column.hash, false_column.hash
+      end
+
       def test_generated_type_changes_column_equality
         cast_type = @conn.lookup_cast_type("string")
         type_metadata = SqlTypeMetadata.new(sql_type: "varchar", type: :string)

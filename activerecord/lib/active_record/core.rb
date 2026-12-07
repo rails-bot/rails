@@ -130,13 +130,12 @@ module ActiveRecord
       # ```
       class_attribute :attributes_for_inspect, instance_accessor: false, default: :all
 
+      #: () -> bool
       def self.application_record_class? # :nodoc:
         if ActiveRecord.application_record_class
           self == ActiveRecord.application_record_class
         else
-          if defined?(ApplicationRecord) && self == ApplicationRecord
-            true
-          end
+          defined?(ApplicationRecord) ? self == ApplicationRecord : false
         end
       end
 

@@ -51,8 +51,9 @@ module ActiveRecord
       #
       #   data_source_exists?(:ebooks)
       #
+      #: (untyped) -> bool
       def data_source_exists?(name)
-        query_values(data_source_sql(name)).any? if name.present?
+        name.present? && query_values(data_source_sql(name)).any?
       rescue NotImplementedError
         data_sources.include?(name.to_s)
       end
@@ -66,8 +67,9 @@ module ActiveRecord
       #
       #   table_exists?(:developers)
       #
+      #: (untyped) -> bool
       def table_exists?(table_name)
-        query_values(data_source_sql(table_name, type: "BASE TABLE")).any? if table_name.present?
+        table_name.present? && query_values(data_source_sql(table_name, type: "BASE TABLE")).any?
       rescue NotImplementedError
         tables.include?(table_name.to_s)
       end
@@ -1128,9 +1130,10 @@ module ActiveRecord
       end
 
       # Verifies the existence of an index with a given name.
+      #: (untyped, untyped) -> bool
       def index_name_exists?(table_name, index_name)
         index_name = index_name.to_s
-        indexes(table_name).detect { |i| i.name == index_name }
+        indexes(table_name).any? { |i| i.name == index_name }
       end
 
       # Adds a reference. The reference column is a bigint by default,
@@ -1498,6 +1501,7 @@ module ActiveRecord
       #
       #   check_constraint_exists?(:products, name: "price_check")
       #
+      #: (untyped, **untyped) -> bool
       def check_constraint_exists?(table_name, **options)
         if !options.key?(:name) && !options.key?(:expression)
           raise ArgumentError, "At least one of :name or :expression must be supplied"

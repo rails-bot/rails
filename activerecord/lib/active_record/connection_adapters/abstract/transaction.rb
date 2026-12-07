@@ -17,8 +17,9 @@ module ActiveRecord
         @children << state
       end
 
+      #: () -> bool
       def finalized?
-        @state
+        !@state.nil?
       end
 
       def committed?
@@ -202,6 +203,7 @@ module ActiveRecord
         !closed?
       end
 
+      #: () -> bool
       def closed?
         @state.finalized?
       end

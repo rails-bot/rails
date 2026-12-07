@@ -29,7 +29,7 @@ module ActiveRecord
 
       def test_replica_parsing
         config = UrlConfig.new("default_env", "primary", "postgres://localhost/foo", {})
-        assert_nil config.replica?
+        assert_false config.replica?
 
         config = UrlConfig.new("default_env", "primary", "postgres://localhost/foo?replica=true", {})
         assert_true config.replica?

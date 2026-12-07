@@ -508,9 +508,9 @@ if ActiveRecord::Base.lease_connection.supports_check_constraints?
         def test_check_constraint_exists
           @connection.add_check_constraint :trades, "quantity > 0", name: "quantity_check"
 
-          assert @connection.check_constraint_exists?(:trades, name: "quantity_check")
-          assert_not @connection.check_constraint_exists?(:non_trades, name: "quantity_check")
-          assert_not @connection.check_constraint_exists?(:trades, name: "other_check")
+          assert_true @connection.check_constraint_exists?(:trades, name: "quantity_check")
+          assert_false @connection.check_constraint_exists?(:non_trades, name: "quantity_check")
+          assert_false @connection.check_constraint_exists?(:trades, name: "other_check")
         end
 
         def test_check_constraint_exists_ensures_required_options

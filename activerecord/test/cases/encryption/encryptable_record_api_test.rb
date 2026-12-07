@@ -65,17 +65,17 @@ class ActiveRecord::Encryption::EncryptableRecordApiTest < ActiveRecord::Encrypt
 
   test "encrypted_attribute? returns false for regular attributes" do
     book = EncryptedBook.new(created_at: 1.day.ago)
-    assert_not book.encrypted_attribute?(:created_at)
+    assert_false book.encrypted_attribute?(:created_at)
   end
 
   test "encrypted_attribute? returns true for encrypted attributes which content is encrypted" do
     book = EncryptedBook.create!(name: "Dune")
-    assert book.encrypted_attribute?(:name)
+    assert_true book.encrypted_attribute?(:name)
   end
 
   test "encrypted_attribute? returns false for encrypted attributes which content is not encrypted" do
     book = ActiveRecord::Encryption.without_encryption { EncryptedBook.create!(name: "Dune") }
-    assert_not book.encrypted_attribute?(:name)
+    assert_false book.encrypted_attribute?(:name)
   end
 
   test "ciphertext_for returns the ciphertext for a given attribute" do

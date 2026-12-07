@@ -276,11 +276,12 @@ module ActiveRecord
         !(@raw_connection.nil? || @raw_connection.closed?)
       end
 
+      #: () -> bool
       def active?
-        if connected?
-          verified!
-          true
-        end
+        return false unless connected?
+
+        verified!
+        true
       end
 
       alias :reset! :reconnect!
@@ -686,10 +687,11 @@ module ActiveRecord
 
         # See: https://www.sqlite.org/lang_altertable.html
         # SQLite has an additional restriction on the ALTER TABLE statement
+        #: (Symbol, Hash[Symbol, untyped]) -> bool
         def invalid_alter_table_type?(type, options)
-          type == :primary_key || options[:primary_key] ||
+          type == :primary_key || !!options[:primary_key] ||
             options[:null] == false && options[:default].nil? ||
-            (type == :virtual && options[:stored])
+            (type == :virtual && !!options[:stored])
         end
 
         def alter_table(

@@ -37,6 +37,19 @@ class ActiveRecord::Encryption::SchemeTest < ActiveRecord::EncryptionTestCase
     assert_not type.scheme.to_h[:encryptor].compress?
   end
 
+  test "downcase? and fixed? return booleans" do
+    scheme = ActiveRecord::Encryption::Scheme.new
+    assert_false scheme.downcase?
+    assert_false scheme.fixed?
+
+    scheme = ActiveRecord::Encryption::Scheme.new(deterministic: true, downcase: true)
+    assert_true scheme.downcase?
+    assert_true scheme.fixed?
+
+    scheme = ActiveRecord::Encryption::Scheme.new(deterministic: { fixed: false })
+    assert_false scheme.fixed?
+  end
+
   private
     def assert_invalid_declaration(**options)
       assert_raises ActiveRecord::Encryption::Errors::Configuration do

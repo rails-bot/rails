@@ -93,8 +93,9 @@ module ActiveRecord
         false
       end
 
+      #: () -> bool
       def auto_populated_on_insert?
-        auto_incremented_by_db? || default_function
+        !!auto_incremented_by_db? || !default_function.nil?
       end
 
       def auto_populated?

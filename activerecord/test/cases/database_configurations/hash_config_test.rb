@@ -39,6 +39,12 @@ module ActiveRecord
         assert_equal Float::INFINITY, config.max_age
       end
 
+      def test_replica_returns_a_boolean
+        assert_false HashConfig.new("default_env", "primary", adapter: "abstract").replica?
+        assert_true HashConfig.new("default_env", "primary", replica: true, adapter: "abstract").replica?
+        assert_false HashConfig.new("default_env", "primary", replica: false, adapter: "abstract").replica?
+      end
+
       def test_max_age_overrides_with_value
         config = HashConfig.new("default_env", "primary", max_age: "500", adapter: "abstract")
         assert_equal 500, config.max_age

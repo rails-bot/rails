@@ -348,6 +348,7 @@ module ActiveRecord
         attribute_types.key?(attr_name)
       end
 
+      #: (String) -> bool
       def _has_attribute?(attr_name) # :nodoc:
         attribute_types.key?(attr_name)
       end

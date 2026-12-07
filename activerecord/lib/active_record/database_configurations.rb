@@ -146,11 +146,12 @@ module ActiveRecord
     # when the application needs to treat one configuration differently. For
     # example, when Rails dumps the schema, the primary configuration's schema
     # file will be named `schema.rb` instead of `primary_schema.rb`.
+    #: (String) -> bool
     def primary?(name) # :nodoc:
       return true if name == "primary"
 
       first_config = find_db_config(default_env)
-      first_config && name == first_config.name
+      !first_config.nil? && name == first_config.name
     end
 
     # Checks if the application's configurations are empty.

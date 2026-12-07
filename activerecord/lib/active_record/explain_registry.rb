@@ -47,9 +47,9 @@ module ActiveRecord
       # queries, not the performance of the access to the query cache.
       IGNORED_PAYLOADS = %w(SCHEMA EXPLAIN).freeze
       EXPLAINED_SQLS = /\A\s*(\/\*.*\*\/)?\s*(with|select|update|delete|insert)\b/i
+      #: (Hash[Symbol, untyped]) -> bool
       def ignore_payload?(payload)
-        payload[:exception] ||
-          payload[:cached] ||
+        !!(payload[:exception] || payload[:cached]) ||
           IGNORED_PAYLOADS.include?(payload[:name]) ||
           !payload[:sql].match?(EXPLAINED_SQLS)
       end

@@ -476,9 +476,10 @@ module ActiveRecord
       end
     end
 
+    #: () -> bool
     def trigger_transactional_callbacks? # :nodoc:
-      (@_new_record_before_last_commit || _trigger_update_callback) && persisted? ||
-        _trigger_destroy_callback && destroyed?
+      !!(@_new_record_before_last_commit || _trigger_update_callback) && persisted? ||
+        !!_trigger_destroy_callback && destroyed?
     end
 
     private

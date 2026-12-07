@@ -403,6 +403,7 @@ module ActiveRecord
         end
 
         # Returns true if statement cache should be skipped on the association reader.
+        #: (ActiveRecord::Relation) -> bool
         def skip_statement_cache?(scope)
           reflection.has_scope? ||
             scope.eager_loading? ||

@@ -70,11 +70,11 @@ module ActiveRecord
     end
 
     def test_table_exists?
-      assert @connection.table_exists?("accounts")
-      assert @connection.table_exists?(:accounts)
-      assert_not @connection.table_exists?("nonexistingtable")
-      assert_not @connection.table_exists?("'")
-      assert_not @connection.table_exists?(nil)
+      assert_true @connection.table_exists?("accounts")
+      assert_true @connection.table_exists?(:accounts)
+      assert_false @connection.table_exists?("nonexistingtable")
+      assert_false @connection.table_exists?("'")
+      assert_false @connection.table_exists?(nil)
     end
 
     def test_data_sources
@@ -86,11 +86,11 @@ module ActiveRecord
     end
 
     def test_data_source_exists?
-      assert @connection.data_source_exists?("accounts")
-      assert @connection.data_source_exists?(:accounts)
-      assert_not @connection.data_source_exists?("nonexistingtable")
-      assert_not @connection.data_source_exists?("'")
-      assert_not @connection.data_source_exists?(nil)
+      assert_true @connection.data_source_exists?("accounts")
+      assert_true @connection.data_source_exists?(:accounts)
+      assert_false @connection.data_source_exists?("nonexistingtable")
+      assert_false @connection.data_source_exists?("'")
+      assert_false @connection.data_source_exists?(nil)
     end
 
     def test_indexes

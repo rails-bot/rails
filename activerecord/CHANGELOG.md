@@ -1,3 +1,24 @@
+*   Make Active Record predicates return `true` or `false`.
+
+    These predicates returned the value they tested, or `nil`, and now
+    return a boolean. Truthiness is unchanged:
+
+    * `ActiveRecord::Relation#readonly?`
+    * `ActiveRecord::Transaction#closed?`
+    * `ActiveRecord::Base.locking_enabled?`
+    * `ActiveRecord::Base.shard_swapping_prohibited?`
+    * `ActiveRecord::FixtureSet.fixture_is_cached?`
+    * `ActiveRecord::DatabaseConfigurations::HashConfig#replica?`
+    * `ActiveRecord::Encryption::Scheme#downcase?` and `#fixed?`
+    * `ActiveRecord::Encryption::EncryptedAttributeType#encrypted?`
+    * `ActiveRecord::ConnectionAdapters::SchemaCache#data_source_exists?` and
+      `SchemaReflection#cached?`
+    * The connection's `data_source_exists?`, `table_exists?` and
+      `index_name_exists?`
+    * `ActiveRecord::ConnectionAdapters::SQLite3Adapter#active?`
+
+    *Rafael Mendonça França*
+
 *   Honor MySQL `algorithm:` and `lock:` options when removing multiple columns.
 
     *Andy Wang*

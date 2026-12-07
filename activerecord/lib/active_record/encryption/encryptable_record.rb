@@ -143,6 +143,7 @@ module ActiveRecord
       end
 
       # Returns whether a given attribute is encrypted or not.
+      #: (String | Symbol) -> bool
       def encrypted_attribute?(attribute_name)
         name = resolve_alias(attribute_name.to_s)
 

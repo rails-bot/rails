@@ -13,8 +13,9 @@ module ActiveRecord
           @generated_type = generated_type
         end
 
+        #: () -> bool
         def auto_increment?
-          @auto_increment
+          @auto_increment == true
         end
 
         def auto_incremented_by_db?
@@ -29,8 +30,9 @@ module ActiveRecord
           virtual? && @generated_type == :stored
         end
 
+        #: () -> bool
         def has_default?
-          super && !virtual?
+          !!super && !virtual?
         end
 
         def init_with(coder)
@@ -56,7 +58,7 @@ module ActiveRecord
           [
             Column,
             super,
-            @auto_increment,
+            auto_increment?,
             @rowid,
             @generated_type,
           ].hash
