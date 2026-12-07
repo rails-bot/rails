@@ -57,8 +57,9 @@ module ActiveSupport
           raise error
         end
 
+        #: () -> bool
         def use_message_serializer_for_metadata?
-          !@force_legacy_metadata_serializer && super
+          !@force_legacy_metadata_serializer && !!super
         end
     end
   end

@@ -217,8 +217,9 @@ module ActiveSupport
         end
       end
 
+      #: (Hash[String, untyped]) -> bool
       def become_content?(value)
-        value["type"] == "file" || (value["__content__"] && (value.keys.size == 1 || value["__content__"].present?))
+        value["type"] == "file" || (!value["__content__"].nil? && (value.keys.size == 1 || value["__content__"].present?))
       end
 
       def become_array?(value)
@@ -240,11 +241,12 @@ module ActiveSupport
         value.blank? || value["nil"] == "true"
       end
 
+      #: (Hash[String, untyped]) -> bool
       def garbage?(value)
         # If the type is the only element which makes it then
         # this still makes the value nil, except if type is
         # an XML node(where type['value'] is a Hash)
-        value["type"] && !value["type"].is_a?(::Hash) && value.size == 1
+        !value["type"].nil? && !value["type"].is_a?(::Hash) && value.size == 1
       end
 
       def process_content(value)

@@ -126,6 +126,7 @@ module ActiveSupport
             @value
           end
 
+          #: (String?) -> bool
           def mismatched?(version)
             super.tap { |mismatched| value if !mismatched }
           rescue Cache::DeserializationError

@@ -86,6 +86,7 @@ module ActiveSupport
           self.class.namespace
         end
 
+        #: (String) -> bool
         def log_level_satisfied?(event_method)
           predicate = LOG_LEVEL_PREDICATES[log_levels[event_method]]
           return false unless predicate
@@ -93,7 +94,7 @@ module ActiveSupport
           condition = log_conditions[event_method]
           return false if condition && !condition.call
 
-          logger.public_send(predicate)
+          !!logger.public_send(predicate)
         end
     end
   end

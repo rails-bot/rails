@@ -23,10 +23,11 @@ module ActiveSupport
       end
 
       private
+        #: (String?) -> bool
         def deprecation_disallowed?(message)
           return false if explicitly_allowed?(message)
           return true if disallowed_warnings == :all
-          message && disallowed_warnings.any? do |rule|
+          !message.nil? && disallowed_warnings.any? do |rule|
             case rule
             when String, Symbol
               message.include?(rule.to_s)
@@ -36,11 +37,12 @@ module ActiveSupport
           end
         end
 
+        #: (String?) -> bool
         def explicitly_allowed?(message)
           allowances = explicitly_allowed_warnings
           return false unless allowances
           return true if allowances == :all
-          message && Array(allowances).any? do |rule|
+          !message.nil? && Array(allowances).any? do |rule|
             case rule
             when String, Symbol
               message.include?(rule.to_s)

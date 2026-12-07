@@ -510,8 +510,9 @@ module ActiveSupport
             end
           end
 
+          #: (String) -> bool
           def silenced?(name)
-            @silenceable && @delegate.silenced?(name)
+            @silenceable && !!@delegate.silenced?(name)
           end
 
           def subscribed_to?(name)

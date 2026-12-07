@@ -120,6 +120,7 @@ module ActiveSupport
       ActiveSupport.error_reporter
     end
 
+    #: () -> bool
     def self.active? # :nodoc:
       IsolatedExecutionState.key?(active_key)
     end

@@ -54,10 +54,12 @@ module ActiveSupport
       read_env_key || read_key_file || handle_missing_key
     end
 
-    # Returns truthy if #key is truthy. Returns falsy otherwise. Unlike #key,
+    # Returns `true` if #key would return a key, `false` otherwise. Unlike #key,
     # does not raise MissingKeyError when `raise_if_missing_key` is true.
+    #
+    #: () -> bool
     def key?
-      read_env_key || read_key_file
+      !(read_env_key || read_key_file).nil?
     end
 
     # Reads the file and returns the decrypted content.

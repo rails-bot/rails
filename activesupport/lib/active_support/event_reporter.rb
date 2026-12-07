@@ -513,8 +513,10 @@ module ActiveSupport
 
     # Check if debug mode is currently enabled. Debug mode is enabled on the reporter
     # via `with_debug`, and in local environments.
+    #
+    #: () -> bool
     def debug_mode?
-      @debug_mode || Fiber[:event_reporter_debug_mode]
+      !!(@debug_mode || Fiber[:event_reporter_debug_mode])
     end
 
     # Report an event only when in debug mode. For example:

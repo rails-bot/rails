@@ -126,8 +126,9 @@ module ActiveSupport
       @event_levels = {}
     end
 
+    #: (String) -> bool
     def silenced?(event)
-      logger.nil? || @event_levels[event]&.call(logger)
+      logger.nil? || !!@event_levels[event]&.call(logger)
     end
 
     def call(event)
