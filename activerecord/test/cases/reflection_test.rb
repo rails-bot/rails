@@ -36,6 +36,7 @@ require "models/admin/user"
 require "models/user"
 require "models/dats"
 require "models/cpk/book"
+require "models/developer"
 
 class ReflectionTest < ActiveRecord::TestCase
   include ActiveRecord::Reflection
@@ -281,7 +282,7 @@ class ReflectionTest < ActiveRecord::TestCase
     source_type_reflection = reflection.source_type_reflection
 
     assert_equal Post, source_type_reflection.klass
-    assert_not_predicate source_type_reflection, :polymorphic?
+    assert_false source_type_reflection.polymorphic?
   end
 
   def test_freezing_through_reflection_with_missing_through_association_raises_not_found_error
@@ -786,9 +787,23 @@ class ReflectionTest < ActiveRecord::TestCase
     end
   end
 
+  def test_association_reflection_predicates_return_booleans
+    assert_true Tagging.reflect_on_association(:taggable).polymorphic?
+    assert_false Tagging.reflect_on_association(:tag).polymorphic?
+
+    assert_true Tagging.reflect_on_association(:tag).has_scope?
+    assert_false Tagging.reflect_on_association(:taggable).has_scope?
+
+    assert_true Topic.reflect_on_association(:approved_replies).has_cached_counter?
+    assert_true Topic.reflect_on_association(:approved_replies).counter_must_be_updated_by_has_many?
+
+    assert_true Developer.reflect_on_association(:strict_loading_mentor).strict_loading?
+    assert_false Developer.reflect_on_association(:mentor).strict_loading?
+  end
+
   def test_automatic_inverse_suppresses_name_error_for_association
     reflection = UserWithInvalidRelation.reflect_on_association(:not_a_class)
-    assert_not reflection.dup.has_inverse? # dup to prevent global memoization
+    assert_false reflection.dup.has_inverse? # dup to prevent global memoization
   end
 
   def test_automatic_inverse_does_not_suppress_name_error_from_incidental_code

@@ -956,8 +956,9 @@ module Arel # :nodoc: all
           o.relation.is_a?(Nodes::JoinSource) && !o.relation.right.empty?
         end
 
+        #: (untyped) -> bool
         def has_limit_or_offset_or_orders?(o)
-          o.limit || o.offset || !o.orders.empty?
+          !o.limit.nil? || !o.offset.nil? || !o.orders.empty?
         end
 
         def has_group_by_and_having?(o)
@@ -1050,8 +1051,9 @@ module Arel # :nodoc: all
           end
         end
 
+        #: (untyped) -> bool
         def require_parentheses?(o)
-          !o.orders.empty? || o.limit || o.offset
+          !o.orders.empty? || !o.limit.nil? || !o.offset.nil?
         end
 
         def aggregate(name, o, collector)

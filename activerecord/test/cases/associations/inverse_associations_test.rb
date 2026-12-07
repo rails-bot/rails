@@ -36,10 +36,10 @@ class AutomaticInverseFindingTests < ActiveRecord::TestCase
     monkey_reflection = MixedCaseMonkey.reflect_on_association(:human)
     human_reflection = Human.reflect_on_association(:mixed_case_monkey)
 
-    assert_predicate monkey_reflection, :has_inverse?, "The monkey reflection should have an inverse"
+    assert_true monkey_reflection.has_inverse?, "The monkey reflection should have an inverse"
     assert_equal human_reflection, monkey_reflection.inverse_of, "The monkey reflection's inverse should be the human reflection"
 
-    assert_predicate human_reflection, :has_inverse?, "The human reflection should have an inverse"
+    assert_true human_reflection.has_inverse?, "The human reflection should have an inverse"
     assert_equal monkey_reflection, human_reflection.inverse_of, "The human reflection's inverse should be the monkey reflection"
   end
 
@@ -47,7 +47,7 @@ class AutomaticInverseFindingTests < ActiveRecord::TestCase
     account_reflection = Admin::Account.reflect_on_association(:users)
     user_reflection = Admin::User.reflect_on_association(:account)
 
-    assert_predicate account_reflection, :has_inverse?, "The Admin::Account reflection should have an inverse"
+    assert_true account_reflection.has_inverse?, "The Admin::Account reflection should have an inverse"
     assert_equal user_reflection, account_reflection.inverse_of, "The Admin::Account reflection's inverse should be the Admin::User reflection"
   end
 
@@ -55,10 +55,10 @@ class AutomaticInverseFindingTests < ActiveRecord::TestCase
     car_reflection = Car.reflect_on_association(:bulb)
     bulb_reflection = Bulb.reflect_on_association(:car)
 
-    assert_predicate car_reflection, :has_inverse?, "The Car reflection should have an inverse"
+    assert_true car_reflection.has_inverse?, "The Car reflection should have an inverse"
     assert_equal bulb_reflection, car_reflection.inverse_of, "The Car reflection's inverse should be the Bulb reflection"
 
-    assert_predicate bulb_reflection, :has_inverse?, "The Bulb reflection should have an inverse"
+    assert_true bulb_reflection.has_inverse?, "The Bulb reflection should have an inverse"
     assert_equal car_reflection, bulb_reflection.inverse_of, "The Bulb reflection's inverse should be the Car reflection"
   end
 
@@ -66,7 +66,7 @@ class AutomaticInverseFindingTests < ActiveRecord::TestCase
     comment_reflection = Comment.reflect_on_association(:ratings)
     rating_reflection = Rating.reflect_on_association(:comment)
 
-    assert_predicate comment_reflection, :has_inverse?, "The Comment reflection should have an inverse"
+    assert_true comment_reflection.has_inverse?, "The Comment reflection should have an inverse"
     assert_equal rating_reflection, comment_reflection.inverse_of, "The Comment reflection's inverse should be the Rating reflection"
   end
 
@@ -74,7 +74,7 @@ class AutomaticInverseFindingTests < ActiveRecord::TestCase
     comment_reflection = Comment.reflect_on_association(:post)
     post_reflection = Post.reflect_on_association(:comments)
 
-    assert_predicate post_reflection, :has_inverse?
+    assert_true post_reflection.has_inverse?
     assert_equal comment_reflection, post_reflection.inverse_of
   end
 
@@ -84,11 +84,11 @@ class AutomaticInverseFindingTests < ActiveRecord::TestCase
     post_reflection = Post.reflect_on_association(:author)
 
     assert_respond_to author_reflection, :has_inverse?
-    assert_predicate author_reflection, :has_inverse?, "The Author reflection should have an inverse"
+    assert_true author_reflection.has_inverse?, "The Author reflection should have an inverse"
     assert_equal post_reflection, author_reflection.inverse_of, "The Author reflection's inverse should be the Post reflection"
 
     assert_respond_to author_child_reflection, :has_inverse?
-    assert_predicate author_child_reflection, :has_inverse?, "The Author reflection should have an inverse"
+    assert_true author_child_reflection.has_inverse?, "The Author reflection should have an inverse"
     assert_equal post_reflection, author_child_reflection.inverse_of, "The Author reflection's inverse should be the Post reflection"
   end
 
@@ -108,10 +108,10 @@ class AutomaticInverseFindingTests < ActiveRecord::TestCase
     owner_reflection = Room.reflect_on_association(:owner)
     room_reflection = User.reflect_on_association(:room)
 
-    assert_predicate user_reflection, :has_inverse?
+    assert_true user_reflection.has_inverse?
     assert_equal room_reflection, user_reflection.inverse_of
 
-    assert_not_predicate owner_reflection, :has_inverse?
+    assert_false owner_reflection.has_inverse?
     assert_not_equal room_reflection, owner_reflection.inverse_of
   end
 
@@ -123,7 +123,7 @@ class AutomaticInverseFindingTests < ActiveRecord::TestCase
     assert_not company_reflection.scope
 
     with_automatic_scope_inversing(contacts_reflection, company_reflection) do
-      assert_predicate contacts_reflection, :has_inverse?
+      assert_true contacts_reflection.has_inverse?
       assert_equal company_reflection, contacts_reflection.inverse_of
       assert_not_equal contacts_reflection, company_reflection.inverse_of
     end
@@ -137,7 +137,7 @@ class AutomaticInverseFindingTests < ActiveRecord::TestCase
     assert_not author_reflection.scope
 
     with_automatic_scope_inversing(post_reflection, author_reflection) do
-      assert_predicate post_reflection, :has_inverse?
+      assert_true post_reflection.has_inverse?
       assert_equal author_reflection, post_reflection.inverse_of
       assert_not_equal post_reflection, author_reflection.inverse_of
     end
@@ -215,30 +215,30 @@ class AutomaticInverseFindingTests < ActiveRecord::TestCase
   def test_polymorphic_and_has_many_through_relationships_should_not_have_inverses
     sponsor_reflection = Sponsor.reflect_on_association(:sponsorable)
 
-    assert_not sponsor_reflection.has_inverse?, "A polymorphic association should not find an inverse automatically"
+    assert_false sponsor_reflection.has_inverse?, "A polymorphic association should not find an inverse automatically"
 
     club_reflection = Club.reflect_on_association(:members)
 
-    assert_not club_reflection.has_inverse?, "A has_many_through association should not find an inverse automatically"
+    assert_false club_reflection.has_inverse?, "A has_many_through association should not find an inverse automatically"
   end
 
   def test_polymorphic_has_one_should_find_inverse_automatically
     human_reflection = Human.reflect_on_association(:polymorphic_face_without_inverse)
 
-    assert_predicate human_reflection, :has_inverse?
+    assert_true human_reflection.has_inverse?
   end
 
   def test_has_many_inverse_of_derived_automatically_despite_of_composite_foreign_key
     car_review_reflection = Cpk::Car.reflect_on_association(:car_reviews)
 
-    assert_predicate car_review_reflection, :has_inverse?
+    assert_true car_review_reflection.has_inverse?
     assert_equal Cpk::CarReview.reflect_on_association(:car), car_review_reflection.inverse_of
   end
 
   def test_belongs_to_inverse_of_derived_automatically_despite_of_composite_foreign_key
     car_reflection = Cpk::CarReview.reflect_on_association(:car)
 
-    assert_predicate car_reflection, :has_inverse?
+    assert_true car_reflection.has_inverse?
     assert_equal Cpk::Car.reflect_on_association(:car_reviews), car_reflection.inverse_of
   end
 end
@@ -260,22 +260,22 @@ class InverseAssociationTests < ActiveRecord::TestCase
 
   def test_should_be_able_to_ask_a_reflection_if_it_has_an_inverse
     has_one_with_inverse_ref = Human.reflect_on_association(:face)
-    assert_predicate has_one_with_inverse_ref, :has_inverse?
+    assert_true has_one_with_inverse_ref.has_inverse?
 
     has_many_with_inverse_ref = Human.reflect_on_association(:interests)
-    assert_predicate has_many_with_inverse_ref, :has_inverse?
+    assert_true has_many_with_inverse_ref.has_inverse?
 
     belongs_to_with_inverse_ref = Face.reflect_on_association(:human)
-    assert_predicate belongs_to_with_inverse_ref, :has_inverse?
+    assert_true belongs_to_with_inverse_ref.has_inverse?
 
     has_one_without_inverse_ref = Club.reflect_on_association(:sponsor)
-    assert_not_predicate has_one_without_inverse_ref, :has_inverse?
+    assert_false has_one_without_inverse_ref.has_inverse?
 
     has_many_without_inverse_ref = Club.reflect_on_association(:memberships)
-    assert_not_predicate has_many_without_inverse_ref, :has_inverse?
+    assert_false has_many_without_inverse_ref.has_inverse?
 
     belongs_to_without_inverse_ref = Sponsor.reflect_on_association(:sponsor_club)
-    assert_not_predicate belongs_to_without_inverse_ref, :has_inverse?
+    assert_false belongs_to_without_inverse_ref.has_inverse?
   end
 
   def test_inverse_of_method_should_supply_the_actual_reflection_instance_it_is_the_inverse_of

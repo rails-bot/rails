@@ -69,8 +69,9 @@ module ActiveRecord
           @preloaded_records ||= loaders.flat_map(&:preloaded_records)
         end
 
+        #: () -> bool
         def done?
-          root? || (@loaders && @loaders.all?(&:run?))
+          root? || (!@loaders.nil? && @loaders.all?(&:run?))
         end
 
         def runnable_loaders

@@ -1500,7 +1500,7 @@ class HasManyAssociationsTest < ActiveRecord::TestCase
     # option is not given on the association.
     ship = Ship.create!(name: "Countless", treasures_count: 10)
 
-    assert_not_predicate Ship.reflect_on_association(:treasures), :has_cached_counter?
+    assert_false Ship.reflect_on_association(:treasures).has_cached_counter?
 
     # Count should come from sql count() of treasures rather than treasures_count attribute
     assert_equal 0, ship.treasures.size
@@ -1684,7 +1684,7 @@ class HasManyAssociationsTest < ActiveRecord::TestCase
   end
 
   def test_calling_update_changing_ids_of_inversed_association_changes_the_counter_cache
-    assert_predicate Post.reflect_on_association(:comments), :has_inverse?
+    assert_true Post.reflect_on_association(:comments).has_inverse?
 
     post1 = Post.first
     post2 = Post.second

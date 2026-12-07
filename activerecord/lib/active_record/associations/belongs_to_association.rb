@@ -100,8 +100,9 @@ module ActiveRecord
         end
       end
 
+      #: () -> bool
       def target_changed?
-        foreign_key.any? { |fk| owner.attribute_changed?(fk) } || (!foreign_key_present? && target&.new_record?)
+        foreign_key.any? { |fk| owner.attribute_changed?(fk) } || (!foreign_key_present? && !target.nil? && target.new_record?)
       end
 
       def target_previously_changed?
@@ -176,12 +177,14 @@ module ActiveRecord
           scope.update_counters(reflection.counter_cache_column => by, touch: reflection.options[:touch])
         end
 
+        #: () -> bool
         def find_target?
-          !loaded? && foreign_key_present? && klass
+          !loaded? && foreign_key_present? && !klass.nil?
         end
 
+        #: () -> bool
         def require_counter_update?
-          reflection.counter_cache_column && owner.persisted?
+          !reflection.counter_cache_column.nil? && owner.persisted?
         end
 
         def replace_keys(record, force: false)
@@ -208,9 +211,10 @@ module ActiveRecord
           foreign_key.all? { |fk| owner._read_attribute(fk) }
         end
 
+        #: (untyped) -> bool
         def invertible_for?(record)
           inverse = inverse_reflection_for(record)
-          inverse && (inverse.has_one? || inverse.klass.has_many_inversing)
+          !inverse.nil? && (inverse.has_one? || !!inverse.klass.has_many_inversing)
         end
 
         def stale_state

@@ -104,11 +104,12 @@ module ActiveRecord
     end
 
     private
+      #: (untyped) -> bool
       def writes_mapped_id?(reference_class)
         return false unless reference_class
 
         primary_key = reference_class.primary_key
-        primary_key && primary_key != "id" && !reference_class.composite_primary_key? &&
+        !primary_key.nil? && primary_key != "id" && !reference_class.composite_primary_key? &&
           (_reference_key.include?("id") || _fixed_values.key?("id"))
       end
 

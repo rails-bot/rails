@@ -1335,8 +1335,9 @@ module ActiveRecord
       records.blank?
     end
 
+    #: () -> bool
     def readonly?
-      readonly_value
+      !!readonly_value
     end
 
     def values # :nodoc:
@@ -1365,8 +1366,9 @@ module ActiveRecord
       @values == model.unscoped.values
     end
 
+    #: () -> bool
     def has_limit_or_offset? # :nodoc:
-      limit_value || offset_value
+      !limit_value.nil? || !offset_value.nil?
     end
 
     def alias_tracker(joins = FROZEN_EMPTY_ARRAY, aliases = nil) # :nodoc:
@@ -1399,12 +1401,14 @@ module ActiveRecord
       end
 
     private
+      #: (untyped) -> bool
       def already_in_scope?(registry)
-        @delegate_to_model && registry.current_scope(model, true)
+        @delegate_to_model && !registry.current_scope(model, true).nil?
       end
 
+      #: (untyped) -> bool
       def global_scope?(registry)
-        registry.global_current_scope(model, true)
+        !registry.global_current_scope(model, true).nil?
       end
 
       def current_scope_restoring_block(&block)
