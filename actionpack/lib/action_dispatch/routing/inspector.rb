@@ -6,8 +6,9 @@ require "io/console/size"
 module ActionDispatch
   module Routing
     class RouteWrapper < SimpleDelegator # :nodoc:
+      #: (Symbol, untyped) -> bool
       def matches_filter?(filter, value)
-        return __getobj__.path.match(value) if filter == :exact_path_match
+        return __getobj__.path.match?(value) if filter == :exact_path_match
 
         value.match?(public_send(filter))
       end
@@ -55,8 +56,9 @@ module ActionDispatch
         requirements[:action]
       end
 
+      #: () -> bool
       def internal?
-        internal
+        !!internal
       end
 
       def action_source_location
@@ -82,6 +84,7 @@ module ActionDispatch
         end
       end
 
+      #: () -> bool
       def engine?
         app.engine?
       end

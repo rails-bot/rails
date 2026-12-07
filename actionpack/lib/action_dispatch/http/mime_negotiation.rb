@@ -33,8 +33,9 @@ module ActionDispatch
         end
       end
 
+      #: () -> bool
       def has_content_type? # :nodoc:
-        get_header "CONTENT_TYPE"
+        !get_header("CONTENT_TYPE").nil?
       end
 
       # Returns the accepted MIME type for the request.
@@ -229,8 +230,9 @@ module ActionDispatch
         # which case we assume you're a browser and send HTML.
         BROWSER_LIKE_ACCEPTS = /,\s*\*\/\*|\*\/\*\s*,/
 
+        #: () -> bool
         def params_readable?
-          parameters[:format]
+          !!parameters[:format]
         rescue *RESCUABLE_MIME_FORMAT_ERRORS
           false
         end

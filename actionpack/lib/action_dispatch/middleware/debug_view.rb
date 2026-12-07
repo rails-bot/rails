@@ -75,8 +75,10 @@ module ActionDispatch
       false
     end
 
+    #: () -> bool
     def params_valid?
       @request.parameters
+      true
     rescue ActionController::BadRequest
       false
     end

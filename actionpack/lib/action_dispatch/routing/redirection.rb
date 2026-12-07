@@ -110,8 +110,9 @@ module ActionDispatch
       end
 
       private
+        #: (String?, untyped) -> bool
         def interpolation_required?(string, params)
-          !params.empty? && string && string.match(/%\{\w*\}/)
+          !params.empty? && !string.nil? && string.match?(/%\{\w*\}/)
         end
 
         # A decoded param must not give the target a scheme or host that the template

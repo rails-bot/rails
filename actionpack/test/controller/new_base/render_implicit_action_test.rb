@@ -48,9 +48,9 @@ module RenderImplicitAction
     end
 
     test "available_action? returns true for implicit actions" do
-      assert SimpleController.new.available_action?(:hello_world)
-      assert SimpleController.new.available_action?(:"hyphen-ated")
-      assert SimpleController.new.available_action?(:not_implemented)
+      assert_true SimpleController.new.available_action?(:hello_world)
+      assert_true SimpleController.new.available_action?(:"hyphen-ated")
+      assert_true SimpleController.new.available_action?(:not_implemented)
     end
 
     test "available_action? does not allow File::SEPARATOR on the name" do

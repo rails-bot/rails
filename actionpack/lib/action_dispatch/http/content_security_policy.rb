@@ -63,9 +63,10 @@ module ActionDispatch # :nodoc:
           end
         end
 
+        #: (untyped) -> bool
         def policy_present?(headers)
-          headers[ActionDispatch::Constants::CONTENT_SECURITY_POLICY] ||
-            headers[ActionDispatch::Constants::CONTENT_SECURITY_POLICY_REPORT_ONLY]
+          !headers[ActionDispatch::Constants::CONTENT_SECURITY_POLICY].nil? ||
+            !headers[ActionDispatch::Constants::CONTENT_SECURITY_POLICY_REPORT_ONLY].nil?
         end
     end
 

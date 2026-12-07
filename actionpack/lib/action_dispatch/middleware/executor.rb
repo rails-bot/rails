@@ -53,10 +53,11 @@ module ActionDispatch
     end
 
     private
+      #: (untyped, untyped) -> bool
       def hijacked?(env, response)
         return false unless response
 
-        env["rack.hijack_io"] || response.first == 101
+        !!env["rack.hijack_io"] || response.first == 101
       end
   end
 end

@@ -89,15 +89,15 @@ class FragmentCachingTest < ActionController::TestCase
 
   def test_fragment_exist_with_caching_enabled
     @store.write("views/name", "value")
-    assert @controller.fragment_exist?("name")
-    assert_not @controller.fragment_exist?("other_name")
+    assert_true @controller.fragment_exist?("name")
+    assert_false @controller.fragment_exist?("other_name")
   end
 
   def test_fragment_exist_with_caching_disabled
     @controller.perform_caching = false
     @store.write("views/name", "value")
-    assert_not @controller.fragment_exist?("name")
-    assert_not @controller.fragment_exist?("other_name")
+    assert_false @controller.fragment_exist?("name")
+    assert_false @controller.fragment_exist?("other_name")
   end
 
   def test_write_fragment_with_caching_enabled

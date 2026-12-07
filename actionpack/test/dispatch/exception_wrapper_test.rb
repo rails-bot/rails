@@ -287,6 +287,21 @@ module ActionDispatch
       end
     end
 
+    test "#has_cause? returns whether the exception has a cause" do
+      exception = begin
+        begin
+          raise TestError, "inner"
+        rescue TestError
+          raise TestError, "outer"
+        end
+      rescue TestError => ex
+        ex
+      end
+
+      assert_true ExceptionWrapper.new(@cleaner, exception).has_cause?
+      assert_false ExceptionWrapper.new(@cleaner, TestError.new).has_cause?
+    end
+
     test "#application_trace returns traces only from the application" do
       exception = begin index; rescue TestError => ex; ex; end
       wrapper = ExceptionWrapper.new(@cleaner, TopErrorProxy.new(exception, 1))

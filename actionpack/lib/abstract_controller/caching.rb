@@ -19,8 +19,9 @@ module AbstractController
       end
 
       private
+        #: () -> bool
         def cache_configured?
-          perform_caching && cache_store
+          !!(perform_caching && cache_store)
         end
     end
 

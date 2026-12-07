@@ -32,6 +32,17 @@ module ActionDispatch
         assert_not_empty @set
       end
 
+      test "named_routes.key? returns a boolean" do
+        draw do
+          get "foo", to: SimpleApp.new("foo#index"), as: :foo
+        end
+
+        assert_true @set.named_routes.key?(:foo)
+        assert_true @set.named_routes.key?("foo")
+        assert_false @set.named_routes.key?(:bar)
+        assert_false @set.named_routes.key?(nil)
+      end
+
       class FooController < ActionController::Base
       end
 

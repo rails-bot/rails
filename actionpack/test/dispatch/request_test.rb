@@ -1869,9 +1869,9 @@ class RequestEtag < BaseRequestTest
     assert_equal "*", request.if_none_match
     assert_equal ["*"], request.if_none_match_etags
 
-    assert request.etag_matches?('"strong"')
-    assert request.etag_matches?('W/"weak"')
-    assert_not request.etag_matches?(nil)
+    assert_true request.etag_matches?('"strong"')
+    assert_true request.etag_matches?('W/"weak"')
+    assert_false request.etag_matches?(nil)
   end
 
   test "doesn't match absent If-None-Match" do
@@ -1880,8 +1880,8 @@ class RequestEtag < BaseRequestTest
     assert_nil request.if_none_match
     assert_equal [], request.if_none_match_etags
 
-    assert_not request.etag_matches?("foo")
-    assert_not request.etag_matches?(nil)
+    assert_false request.etag_matches?("foo")
+    assert_false request.etag_matches?(nil)
   end
 
   test "matches opaque ETag validators without unquoting" do
@@ -1891,8 +1891,8 @@ class RequestEtag < BaseRequestTest
     assert_equal header, request.if_none_match
     assert_equal ['"the-etag"'], request.if_none_match_etags
 
-    assert request.etag_matches?('"the-etag"')
-    assert_not request.etag_matches?("the-etag")
+    assert_true request.etag_matches?('"the-etag"')
+    assert_false request.etag_matches?("the-etag")
   end
 
   test "if_none_match_etags multiple" do
@@ -1903,7 +1903,7 @@ class RequestEtag < BaseRequestTest
     assert_equal header, request.if_none_match
     assert_equal expected, request.if_none_match_etags
     expected.each do |etag|
-      assert request.etag_matches?(etag), "Etag #{etag} did not match HTTP_IF_NONE_MATCH values"
+      assert_true request.etag_matches?(etag), "Etag #{etag} did not match HTTP_IF_NONE_MATCH values"
     end
   end
 end

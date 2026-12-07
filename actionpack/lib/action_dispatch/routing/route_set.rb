@@ -129,8 +129,9 @@ module ActionDispatch
           routes[name.to_sym]
         end
 
+        #: (untyped) -> bool
         def key?(name)
-          return unless name
+          return false unless name
           routes.key? name.to_sym
         end
 
@@ -259,10 +260,11 @@ module ActionDispatch
             end
 
             private
+              #: (untyped) -> bool
               def optimizable_options?(inner_options)
                 return true if inner_options.nil?
                 return false unless @options_optimizable
-                return @format_optimizable && inner_options[:format] if sole_format?(inner_options)
+                return @format_optimizable && !!inner_options[:format] if sole_format?(inner_options)
 
                 !inner_options.any? do |key, value|
                   key == :format ? !(@format_optimizable && value) : general_path_option?(key)
@@ -893,8 +895,9 @@ module ActionDispatch
         end
 
         private
+          #: () -> bool
           def named_route_exists?
-            named_route && set.named_routes[named_route]
+            set.named_routes.key?(named_route)
           end
 
           def segment_keys

@@ -613,6 +613,7 @@ module ActionController # :nodoc:
       # `_method=query` does not share that protection, so it is verified like
       # any other POST.
       #
+      #: () -> bool
       def verified_request? # :doc:
         request.get? || request.head? || verified_query_request? || !protect_against_forgery? ||
           (valid_request_origin? && verified_request_for_forgery_protection?)
@@ -883,6 +884,7 @@ module ActionController # :nodoc:
 
       # Checks if the request originated from the same origin by looking at the Origin
       # header.
+      #: () -> bool
       def valid_request_origin? # :doc:
         if forgery_protection_origin_check
           # We accept blank origin headers because some user agents don't send it.
