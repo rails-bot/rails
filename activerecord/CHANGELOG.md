@@ -1,3 +1,11 @@
+*   Raise instead of returning from a `transaction` block whose nested
+    `requires_new: true` block sent no query and was interrupted after it
+    returned, when the application rescued the interrupt. The outer block took
+    the savepoint for its own transaction, sent no `COMMIT`, and returned with
+    nothing committed.
+
+    *Rafael Mendonça França*
+
 *   Throw away a connection whose transaction was interrupted again while it
     was being cleaned up, instead of returning it to the pool inside that
     transaction, where the next request's writes are never committed.
