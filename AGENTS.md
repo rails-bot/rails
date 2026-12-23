@@ -183,6 +183,7 @@ When modifying form behavior, check ALL three locations for consistency.
 - Always reference issue numbers in commits: `Fix #12345: Description`
 - Check for previous related PRs/issues when fixing bugs
 - Bug report templates live in `guides/bug_report_templates/`
+- A pull request from someone new to Rails is closed automatically until a maintainer reopens it, after its author explains the change in their own words. Tell the person you work for before opening one, don't write that explanation for them, and don't open another pull request instead. See "Getting Vouched" in `guides/source/contributing_to_ruby_on_rails.md`
 
 ## File Organization Principles
 

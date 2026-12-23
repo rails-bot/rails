@@ -10,6 +10,7 @@ After reading this guide, you will know:
 * How to use GitHub to report issues.
 * How to clone main and run the test suite.
 * How to help resolve existing issues.
+* How to get vouched for your first pull request.
 * How to contribute to the Ruby on Rails documentation.
 * How to contribute to the Ruby on Rails code.
 
@@ -130,6 +131,54 @@ Once you're happy that the pull request contains a good change, comment on the G
 
 If your comment simply reads "+1", then odds are that other reviewers aren't going to take it too seriously. Show that you took the time to review the pull request.
 
+Getting Vouched
+---------------
+
+Rails asks that someone on the team vouches for you before your first pull request is reviewed. Being vouched for means that a maintainer has read what you want to do and is happy to look at your work. It isn't a judgment of your skills, and it doesn't mean your change will be merged.
+
+We do this because reviews are done by a small group of people, most of them volunteers. Opening a pull request that looks right has become much easier than checking that it is right. A short introduction lets us spend our time with people who understand their change and want to see it through.
+
+Only pull requests need a vouch. Anyone can report issues, comment, and review other people's pull requests.
+
+### Who Is Already Vouched
+
+You don't need to do anything if:
+
+* GitHub recognizes you as a contributor to Rails. This happens once your first change is merged, if your commits use an [email address linked to your GitHub account](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address).
+* You have write access to the Rails repository, or are a public member of the Rails organization on GitHub.
+* You are listed in [`.github/VOUCHED.td`](https://github.com/rails/rails/blob/main/.github/VOUCHED.td). The list has the newcomers we have vouched for, and past contributors GitHub doesn't recognize.
+
+If you have contributed before and your pull request is closed anyway, say so in a comment and we'll fix it.
+
+### How to Ask
+
+Open your pull request as described in this guide. If you aren't vouched yet, it's closed automatically with a comment that explains what to do. This happens to every newcomer, and your work isn't lost.
+
+Reply to that comment, in your own words, with a few sentences about:
+
+* The problem you ran into, or what you want to improve.
+* How your change solves it.
+* How you tested it.
+
+For a typo or a small documentation fix, one sentence is enough. If English isn't your first language, don't worry about mistakes: we'd rather read your own words than polished ones.
+
+A maintainer will read your reply and reopen your pull request if they can take it from there. There is no need to open another pull request, and please don't force-push to the branch while it's closed, because GitHub can't reopen it after that. If you haven't heard back in a week, see [Get Some Feedback](#get-some-feedback) for how to nudge things along.
+
+If you'd like to talk about an idea before writing any code, the [rails-core discussion board](https://discuss.rubyonrails.org/c/rubyonrails-core) is the best place to start.
+
+### Vouching for Someone
+
+If you have triage or write access to the Rails repository, there are two ways to let a newcomer in:
+
+* **Reopen the pull request.** It stays open, and once it's merged GitHub normally recognizes its author as a contributor. This is enough for most first contributions.
+* **Comment `vouch` on the pull request.** This vouches for its author, so that their next pull requests stay open too. Use `vouch @username` to vouch for someone else. You can add a reason after a space. The comment must start with `vouch`.
+
+A `vouch` comment opens a pull request that adds the person to `.github/VOUCHED.td`, and the vouch counts once someone with write access merges it. The comment doesn't reopen the newcomer's pull request, so do that as well.
+
+To find closed pull requests that may be waiting for an answer, search for [`is:pr is:closed is:unmerged commenter:app/github-actions`](https://github.com/rails/rails/pulls?q=is%3Apr+is%3Aclosed+is%3Aunmerged+commenter%3Aapp%2Fgithub-actions).
+
+To take back a vouch, open a pull request that removes the person from the list. We don't keep a public list of people who aren't welcome. Problems with someone's behavior are handled under the [code of conduct](https://rubyonrails.org/conduct).
+
 Contributing to the Rails Documentation
 ---------------------------------------
 
@@ -138,7 +187,7 @@ learn about Ruby on Rails, and the API, which serves as a reference.
 
 You can help improve the Rails guides or the API reference by making them more coherent, consistent, or readable, adding missing information, correcting factual errors, fixing typos, or bringing them up to date with the latest edge Rails.
 
-To do so, make changes to Rails guides source files (located [here](https://github.com/rails/rails/tree/main/guides/source) on GitHub) or RDoc comments in source code. Then open a pull request to apply your changes to the main branch.
+To do so, make changes to Rails guides source files (located [here](https://github.com/rails/rails/tree/main/guides/source) on GitHub) or RDoc comments in source code. Then open a pull request to apply your changes to the main branch. If it's your first one, see [Getting Vouched](#getting-vouched).
 
 Use `[ci skip]` in your pull request title to avoid running the CI build for documentation changes.
 
@@ -862,6 +911,9 @@ whatever name you gave your branch. Click "create pull request" when you're read
 Ensure the changesets you introduced are included. Fill in some details about
 your potential patch, using the pull request template provided. When finished, click "Create
 pull request".
+
+If you aren't vouched for yet, your pull request will be closed automatically until a
+maintainer reopens it. See [Getting Vouched](#getting-vouched) for what to do next.
 
 ### Get Some Feedback
 
