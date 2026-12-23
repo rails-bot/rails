@@ -88,6 +88,8 @@ In addition to that, \Rails also comes with:
 We encourage you to contribute to Ruby on \Rails! Please check out the
 [Contributing to Ruby on Rails guide](https://edgeguides.rubyonrails.org/contributing_to_ruby_on_rails.html) for guidelines about how to proceed. [Join us!](https://contributors.rubyonrails.org)
 
+If this is your first pull request to \Rails, read how to [get vouched](https://edgeguides.rubyonrails.org/contributing_to_ruby_on_rails.html#getting-vouched).
+
 Trying to report a possible security vulnerability in \Rails? Please
 check out our [security policy](https://rubyonrails.org/security) for
 guidelines about how to proceed.

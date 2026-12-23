@@ -1,0 +1,50 @@
+name: "rails-bot: Vouch for Authors"
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  vouch:
+    # vouch checks that the commenter has triage or write access.
+    if: >-
+      github.repository == 'rails/rails' &&
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, 'vouch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # Push a branch with the updated list
+      issues: write # React to the comment
+      pull-requests: write # Open a pull request from that branch
+    steps:
+      - name: Checkout the default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true # vouch pushes with them
+          sparse-checkout: .github
+      - name: Install Nushell
+        run: .github/workflows/scripts/install-nushell.sh
+      - name: Install vouch
+        uses: mitchellh/vouch/action/setup-vouch@d66fa29a64600490892131ad87597c30c91fcac4 # v1.5.0
+      - name: Open a pull request that adds the author to the list
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        # The manage-by-issue action can't set the commit message, and without
+        # [ci skip] every vouch would run the whole test suite.
+        run: |
+          nu --no-config-file -c "
+            use '$VOUCH_LIB_DIR' *
+            (gh-manage-by-issue $PR_NUMBER $COMMENT_ID
+              --repo '$GITHUB_REPOSITORY'
+              --vouched-file .github/VOUCHED.td
+              --allow-denounce=false
+              --allow-unvouch=false
+              --commit-message 'Update VOUCHED list [ci skip]'
+              --pull-request=true
+              --dry-run=false)
+          "

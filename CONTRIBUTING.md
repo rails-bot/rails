@@ -32,6 +32,8 @@
 
 * Open a new GitHub pull request with the patch.
 
+* If you are new to Rails, your pull request will be closed automatically until a maintainer has read what it is about. Reply to the comment you get with a few sentences about your change, and we'll take it from there. This applies to documentation changes too. Read more in [Getting Vouched](https://edgeguides.rubyonrails.org/contributing_to_ruby_on_rails.html#getting-vouched).
+
 * Ensure the PR description clearly describes the problem and solution. Include the relevant issue number if applicable.
 
 * Before submitting, please read the [Contributing to Ruby on Rails](https://edgeguides.rubyonrails.org/contributing_to_ruby_on_rails.html) guide to know more about coding conventions and benchmarks.

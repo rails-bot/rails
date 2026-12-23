@@ -1,0 +1,56 @@
+name: "rails-bot: Check Vouched Authors"
+
+on:
+  # This event runs with a write token, in the context of the default branch.
+  # Never check out or run code from the pull request in this workflow.
+  #
+  # Reopening is left out on purpose: when a maintainer reopens a pull request,
+  # it stays open.
+  pull_request_target:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  check:
+    # GitHub reports most people with a commit on the default branch as
+    # CONTRIBUTOR. .github/VOUCHED.td has the ones it misses.
+    if: >-
+      github.repository == 'rails/rails' &&
+      !contains(
+        fromJSON('["OWNER", "MEMBER", "COLLABORATOR", "CONTRIBUTOR"]'),
+        github.event.pull_request.author_association
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write # Comment on the pull request and close it
+    steps:
+      - name: Checkout the default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Install Nushell
+        run: .github/workflows/scripts/install-nushell.sh
+      - name: Install vouch
+        uses: mitchellh/vouch/action/setup-vouch@d66fa29a64600490892131ad87597c30c91fcac4 # v1.5.0
+      - name: Close the pull request if its author is not vouched
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        # gh-check-pr takes a list it can't read for an empty one, and would
+        # close the pull request of someone on it. Read the list from the
+        # checkout first, and stop unless the author is unknown (status 2).
+        run: |
+          status=0
+          vouch check "github:$PR_AUTHOR" --default-platform github --vouched-file .github/VOUCHED.td || status=$?
+          if [ "$status" -ne 2 ]; then exit "$status"; fi
+
+          vouch gh-check-pr "$PR_NUMBER" \
+            --repo "$GITHUB_REPOSITORY" \
+            --template-file .github/unvouched_pull_request.md \
+            --auto-close=true \
+            --dry-run=false

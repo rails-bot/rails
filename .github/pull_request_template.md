@@ -7,6 +7,11 @@ notifications to everyone watching the Rails repo.
 Create a pull request when it is ready for review and feedback
 from the Rails team :).
 
+If you are new to Rails, your pull request will be closed
+automatically until a maintainer reopens it. You will get a comment
+that explains what to do next. [Read more
+here](https://edgeguides.rubyonrails.org/contributing_to_ruby_on_rails.html#getting-vouched)
+
 If your pull request affects documentation or any non-code
 changes, guidelines for those changes are [available
 here](https://edgeguides.rubyonrails.org/contributing_to_ruby_on_rails.html#contributing-to-the-rails-documentation)
